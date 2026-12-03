@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+.vscode/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk

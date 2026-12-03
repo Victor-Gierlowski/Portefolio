@@ -1,0 +1,132 @@
+\documentclass[8pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{array}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1cm]{geometry}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat{\section}{\large\bfseries\scshape}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{1.5ex}{1ex}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Victor GIERLOWSKI}}\\[0.25cm]
+    Email : \href{mailto:victor.gierlowski@gmail.com}{victor.gierlowski@gmail.com} | Phone : +33 7 81 06 75 87\\[0.3cm]
+    2nd Year Master's Student in Image and 3D Computer Graphics\\[0.1cm]
+    --\\[0.1cm]
+    {\large \textbf{Seeking a Research-Oriented End-of-Studies Internship}}
+\end{center}
+
+\vspace{0.35cm}
+
+\section*{Education and Skills}
+
+\begin{minipage}[t]{0.58\textwidth}
+    \vspace{0pt}
+    \textbf{Master's in Image and 3D} \hfill \textit{2025 -- Present}\\
+    \textit{Faculty of Mathematics and Computer Science, University of Strasbourg}\\
+    \textbf{Core Subjects:} 3D Graphics Programming, Parallel Programming, Advanced C++, Machine Learning for Computer Vision.
+
+    \vspace{0.3cm}
+
+    \textbf{Bachelor's in Computer Science} \hfill \textit{2020 -- 2024}\\
+    \textit{Faculty of Mathematics and Computer Science, University of Strasbourg}\\
+    \textbf{Key Topics:} Operating Systems Architecture, Graph Theory, Signal Processing, 3D Geometry.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.38\textwidth}
+    \vspace{0pt}
+    \textbf{Technical Skills}\\[0.15cm]
+    \textbf{Languages:} C, C++, Python, LaTeX\\[0.15cm]
+    \textbf{Tools / HPC:} OpenMP, MPI, GLSL, Git, Valgrind, gdb\\[0.15cm]
+    \textbf{AI / Deep Learning:} TensorFlow, PyTorch\\[0.15cm]
+    \textbf{Languages:} English (B2 -- Technical and Scientific), French (Native)
+\end{minipage}
+
+\vspace{0.4cm}
+
+\section*{Research and Academic Projects}
+
+\textbf{Parallelization of a C Implementation for LLM Inference (CPU)} \hfill \textit{Semester 1 / 1st Year Master's}\\
+\textit{Semester Project in Parallel Programming}\\[0.2ex]
+This project aimed to maximize token generation throughput (tokens/sec) without compromising model capabilities using OpenMP, and to apply MPI logic to execute large models by distributing memory load across multiple networked machines.\\[1ex]
+\begin{minipage}[t]{0.52\textwidth}
+    \begin{itemize}[noitemsep, label={-}, leftmargin=15pt]
+        \item Implemented MPI techniques (ranging from a simple Pipeline and Tensor-Parallelism to a modular cluster system).
+        \item Conducted performance benchmarking and CPU optimizations (OpenMP).
+        \item Rewrote core functions using AVX2 vectorization.
+        \item Drafted a structured technical report.
+        \item Grade : \textbf{20/20}.
+    \end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \vspace{0pt}
+    \centering
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|l|>{\centering\arraybackslash}p{0.33\linewidth}|>{\centering\arraybackslash}p{0.36\linewidth}|}
+        \hline
+        \textbf{Model} & \textbf{Prefill SpeedUp (Eff.)} & \textbf{Decode SpeedUp (Eff.)}\\
+        \hline
+        Llama 3.2 1B & \textbf{29.51} (46\%) & \textbf{4.22} (3.0\%)\\
+        \hline
+        Llama 3.2 3B & \textbf{28.37} (44\%) & \textbf{4.58} (4.7\%)\\
+        \hline
+        Llama 3.1 8B & \textbf{41.52} (43\%) & \textbf{10.68} (11\%)\\
+        \hline
+        Mistral Nemo 12B & \textbf{51.13} (53\%) & \textbf{13.59} (14\%)\\
+        \hline
+        Mistral Small 24B & \textbf{55.45} (57\%) & \textbf{22.15} (23\%)\\
+        \hline
+    \end{tabular}
+    \par \vspace{2pt} \scriptsize \textit{Table 1. Speedups per model}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\textbf{Numerical Approximation Tolerance in Large Language Models: A Systematic Sensitivity-Aware Study}\\
+\textit{Semester 2 / 1st Year Master's} \hfill \textit{Research Study Project (TER)}\\[0.2ex]
+\begin{minipage}[t]{0.63\textwidth}
+    This research aimed to analyze tensor-level sensitivity in LLMs by applying aggressive quantization techniques, based on simple estimations of weight and activation sensitivities.
+    \begin{itemize}[noitemsep, label={-}, leftmargin=15pt]
+        \item Developed an automated generation pipeline and performance benchmarking system.
+        \item Conducted a literature review and implemented methods from recent research papers.
+        \item Wrote a structured report in the format of a scientific research paper.
+    \end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\textwidth]{Qwen7b_MIX_HEATMAP.png}
+    \par \vspace{2pt} \scriptsize \textit{Fig 1. Heatmap of tensors ranked by importance score (Static/Dynamic mix on Qwen2-7B).}
+\end{minipage}
+
+\vspace{0.4cm}
+
+\section*{Professional Experience \& Mentoring}
+
+\textbf{Private Tutor (Mathematics \& Computer Science)} \hfill \textit{Sept. 2020 -- July 2022}\\
+\textit{Freelance, Strasbourg}\\
+Provided pedagogical support, exam preparation, and adapted learning methodologies to individual students.
+
+\vspace{0.2cm}
+
+\textbf{Laboratory Assistant Technician} \hfill \textit{July 2021 -- Aug. 2021}\\
+\textit{IGBMC (Institute of Genetics and Molecular and Cellular Biology), Strasbourg}\\
+Gained insight into the academic research environment and assisted with equipment maintenance operations.
+
+\vspace{0.2cm}
+
+\textbf{Student Employment \& Independence} \hfill \textit{2019 -- 2024}\\
+\textit{Versatile Employee (ENI Gas Station), Assembly Line Worker (Groupe PSA)}\\
+Maintained steady employment alongside full-time undergraduate studies. Developed strong organizational, time-management, and problem-solving skills, along with a high level of resilience.
+
+\end{document}

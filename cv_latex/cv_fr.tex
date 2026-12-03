@@ -1,0 +1,132 @@
+\documentclass[8pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{array}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1cm]{geometry}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat{\section}{\large\bfseries\scshape}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{1.5ex}{1ex}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Victor GIERLOWSKI}}\\[0.25cm]
+    Email : \href{mailto:victor.gierlowski@gmail.com}{victor.gierlowski@gmail.com} | Téléphone : 07 81 06 75 87\\[0.3cm]
+    Étudiant en Master 2 Image et 3D\\[0.1cm]
+    --\\[0.1cm]
+    {\large \textbf{À la recherche d'un stage de fin d'études orienté Recherche}}
+\end{center}
+
+\vspace{0.35cm}
+
+\section*{Formation et Compétences}
+
+\begin{minipage}[t]{0.58\textwidth}
+    \vspace{0pt}
+    \textbf{Master Image et 3D} \hfill \textit{2025 -- Présent}\\
+    \textit{UFR de mathématique et d'informatique, Strasbourg}\\
+    \textbf{Majeures :} Programmation graphique 3D, Programmation parallèle, Programmation (C++) avancé, Apprentissage pour l'image.
+
+    \vspace{0.3cm}
+
+    \textbf{Licence Informatique} \hfill \textit{2020 -- 2024}\\
+    \textit{UFR de mathématique et d'informatique, Strasbourg}\\
+    \textbf{Points forts :} Architecture des Systèmes d'Exploitation, Graphes, Traitement du signal, Géométrie 3D.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.38\textwidth}
+    \vspace{0pt}
+    \textbf{Compétences Techniques}\\[0.15cm]
+    \textbf{Langages :} C, C++, Python, LaTeX\\[0.15cm]
+    \textbf{Outils / HPC :} OpenMP, MPI, GLSL, Git, Valgrind, gdb\\[0.15cm]
+    \textbf{IA / Deep Learning :} TensorFlow, PyTorch\\[0.15cm]
+    \textbf{Langues :} Anglais (B2 -- Anglais technique et scientifique)
+\end{minipage}
+
+\vspace{0.4cm}
+
+\section*{Projets de Recherche et Académiques}
+
+\textbf{Parallélisation d'une implémentation C d'inférence de LLM (CPU)} \hfill \textit{S1 / Master 1}\\
+\textit{Projet semestriel de programmation parallèle}\\[0.2ex]
+Ce projet visait à obtenir le plus de tokens par seconde sans compromettre les capacités des modèles via OpenMP, ainsi qu'appliquer une logique MPI permettant d'exécuter des modèles larges par le partage de charge mémoire sur plusieurs machines en réseaux.\\[1ex]
+\begin{minipage}[t]{0.52\textwidth}
+    \begin{itemize}[noitemsep, label={-}, leftmargin=15pt]
+        \item Implémentation de techniques MPI (du simple Pipeline au Tensor-Paralleling jusqu'à un cluster modulaire).
+        \item Mesure de performances et optimisations CPU (OpenMP).
+        \item Réécriture de fonctions sous forme vectorielle AVX2.
+        \item Rédaction d'un rapport technique structuré.
+        \item Note obtenue pour ce projet : \textbf{20/20}.
+    \end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \vspace{0pt}
+    \centering
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|l|>{\centering\arraybackslash}p{0.33\linewidth}|>{\centering\arraybackslash}p{0.36\linewidth}|}
+        \hline
+        \textbf{Modèle} & \textbf{Prefill SpeedUp (Eff.)} & \textbf{Decode SpeedUp (Eff.)}\\
+        \hline
+        Llama 3.2 1B & \textbf{29.51} (46\%) & \textbf{4.22} (3.0\%)\\
+        \hline
+        Llama 3.2 3B & \textbf{28.37} (44\%) & \textbf{4.58} (4.7\%)\\
+        \hline
+        Llama 3.1 8B & \textbf{41.52} (43\%) & \textbf{10.68} (11\%)\\
+        \hline
+        Mistral Nemo 12B & \textbf{51.13} (53\%) & \textbf{13.59} (14\%)\\
+        \hline
+        Mistral Small 24B & \textbf{55.45} (57\%) & \textbf{22.15} (23\%)\\
+        \hline
+    \end{tabular}
+    \par \vspace{2pt} \scriptsize \textit{Table 1. Speedups par modèle}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\textbf{Tolérance à l'approximation numérique dans les LLM : étude systématique} \hfill \textit{S2 / Master 1}\\
+\textit{Travail d'Étude et de Recherche (TER)}\\[0.2ex]
+\begin{minipage}[t]{0.63\textwidth}
+    L'objectif de cette recherche était d'analyser la sensibilité au niveau tensoriel des LLM par l'application de quantifications agressives, en se basant sur des estimations simples de sensibilités des poids et des activations.
+    \begin{itemize}[noitemsep, label={-}, leftmargin=15pt]
+        \item Mise en place d'un pipeline de génération et mesure automatique de performances.
+        \item Étude bibliographique et implémentation de méthodes issues de publications récentes.
+        \item Rédaction d'un rapport structuré sous la forme d'un article scientifique de recherche.
+    \end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\textwidth]{Qwen7b_MIX_HEATMAP.png}
+    \par \vspace{2pt} \scriptsize \textit{Fig 1. Heatmap des tenseurs classés par score d'importance (Mix statique/dynamique sur Qwen2-7B).}
+\end{minipage}
+
+\vspace{0.4cm}
+
+\section*{Expériences Professionnelles \& Encadrement}
+
+\textbf{Enseignant à domicile (Mathématiques \& Informatique)} \hfill \textit{Sept. 2020 -- Juil. 2022}\\
+\textit{Indépendant, Strasbourg}\\
+Accompagnement pédagogique, préparation aux examens et adaptation des méthodes d'apprentissage.
+
+\vspace{0.2cm}
+
+\textbf{Assistant technicien de laboratoire} \hfill \textit{Juil. 2021 -- Août 2021}\\
+\textit{IGBMC (Institut de Génétique et de Biologie Moléculaire et Cellulaire), Strasbourg}\\
+Découverte du milieu de la recherche et assistance aux opérations de maintenance des équipements.
+
+\vspace{0.2cm}
+
+\textbf{Emplois étudiants \& Autonomie} \hfill \textit{2019 -- 2024}\\
+\textit{Employé polyvalent de station-service (ENI), Ouvrier monteur (Groupe PSA)}\\
+Maintien d'une activité salariée en parallèle du cursus universitaire (Licence). Développement d'une forte capacité d'organisation, de gestion du temps, de rigueur et de résilience.
+
+\end{document}
