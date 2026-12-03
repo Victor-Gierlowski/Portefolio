@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor Gierlowski — Portfolio | Image, Rendu 3D &amp; HPC</title>
+  <meta name="description" content="Portfolio de Victor Gierlowski — Étudiant en Master 2 Image et 3D (Université de Strasbourg). Rendu physique (OptiX, OpenGL/GLSL), calcul haute performance (MPI, OpenMP, AVX2) et IA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-mode="master">
+
+  <!-- ======================= HEADER ======================= -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">VG</span>
+        <span>Victor Gierlowski</span>
+        <span class="brand-role" id="nav-role">M2 Image &amp; 3D · Unistra</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects" id="nav-projects">Projets</a>
+        <a href="#cv" id="nav-cv">Parcours &amp; CV</a>
+        <a href="#roadmap" id="nav-roadmap">Feuille de route</a>
+        <a href="https://github.com/Victor-Gierlowski" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="assets/cv/CV_Victor_Gierlowski_FR.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="header-cv-btn">
+          CV PDF
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= HERO ======================= -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="hero-status">Recherche de stage de fin d'études (M2 — Recherche / R&amp;D 3D &amp; HPC)</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            Rendu physique, <span class="accent-text">calcul haute performance</span> &amp; architectures temps réel.
+          </h1>
+
+          <p class="hero-lead" id="hero-lead">
+            Étudiant en Master 2 Informatique — Image et 3D à l'Université de Strasbourg. Je conçois des moteurs de rendu (OptiX, OpenGL/GLSL), des pipelines d'inférence parallèles (C, OpenMP, MPI, AVX2) et des systèmes interactifs robustes.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" id="cta-explore">Explorer les projets</a>
+            <a href="assets/cv/CV_Victor_Gierlowski_FR.pdf" target="_blank" rel="noopener" class="btn btn-outline" id="cta-cv-fr">CV Français (LaTeX)</a>
+            <a href="assets/cv/CV_Victor_Gierlowski_EN.pdf" target="_blank" rel="noopener" class="btn btn-outline" id="cta-cv-en">English CV (LaTeX)</a>
+          </div>
+
+          <div class="hero-stats" id="hero-stats">
+            <!-- Populated dynamically by js/app.js -->
+          </div>
+        </div>
+
+        <!-- Interactive GLSL Viewport -->
+        <div class="viewport-card" aria-label="Interactive real-time shader preview">
+          <canvas id="render-canvas"></canvas>
+          <div class="viewport-hud-top">
+            <span class="hud-badge" id="hud-shader-label"><strong>GLSL</strong> · Ray-Traced Cook-Torrance GGX</span>
+            <span class="hud-badge" id="hud-fps">60 FPS</span>
+          </div>
+          <div class="viewport-controls">
+            <span id="hud-hint">Déplacer la souris : direction lumineuse</span>
+            <label class="roughness-control">
+              <span id="hud-param-label">α (GGX)</span>
+              <input type="range" id="shader-param" min="0.04" max="0.85" step="0.01" value="0.18" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= MODE SWITCHER ======================= -->
+    <section class="mode-section" id="projects">
+      <div class="container">
+        <div class="mode-bar-wrap">
+          <div class="mode-tabs" role="tablist" aria-label="Project categories">
+            <button type="button" class="mode-tab active" data-filter="master" role="tab">
+              <span id="tab-master">Master · Rendu &amp; HPC</span>
+              <span class="mode-count" id="count-master">8</span>
+            </button>
+            <button type="button" class="mode-tab" data-filter="licence" role="tab">
+              <span id="tab-licence">Licence · Systèmes &amp; Web</span>
+              <span class="mode-count" id="count-licence">5</span>
+            </button>
+            <button type="button" class="mode-tab" data-filter="perso" role="tab">
+              <span id="tab-perso">Perso · Outils &amp; Modding</span>
+              <span class="mode-count" id="count-perso">2</span>
+            </button>
+            <button type="button" class="mode-tab" data-filter="all" role="tab">
+              <span id="tab-all">Tout voir</span>
+              <span class="mode-count" id="count-all">15</span>
+            </button>
+          </div>
+
+          <div class="mode-context">
+            <div class="mode-context-title" id="mode-context-title">Thématique : Rendu Physique &amp; Calcul Parallèle</div>
+            <div class="mode-context-desc" id="mode-context-desc">
+              Synthèse d'images photoréalistes (OptiX, GLSL), géométrie implicite, parallélisation MPI/AVX2 et compression de LLM.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PROJECTS GRID ======================= -->
+    <section class="projects-section">
+      <div class="container">
+        <div class="projects-grid" id="projects-grid">
+          <!-- Cards rendered dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CV & FORMATION ======================= -->
+    <section class="section" id="cv">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow" id="cv-eyebrow">Parcours Académique &amp; Compétences</div>
+            <h2 class="section-title" id="cv-title">Formation, Expériences &amp; CV LaTeX</h2>
+          </div>
+          <p class="section-subtitle" id="cv-subtitle">
+            Consultez ou téléchargez directement mon CV académique rédigé en LaTeX (disponible en version française et anglaise, avec sources incluses dans le dépôt).
+          </p>
+        </div>
+
+        <div class="cv-grid">
+          <div>
+            <div class="timeline-list" id="timeline-list">
+              <!-- Populated by js/app.js -->
+            </div>
+
+            <div class="skills-matrix" id="skills-matrix">
+              <!-- Populated by js/app.js -->
+            </div>
+          </div>
+
+          <div class="cv-preview-box">
+            <div class="cv-tabs">
+              <div class="lang-switch">
+                <button type="button" class="lang-btn active" data-cv="fr" id="cv-tab-fr">Version Française</button>
+                <button type="button" class="lang-btn" data-cv="en" id="cv-tab-en">English Version</button>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <a href="assets/cv/CV_Victor_Gierlowski_FR.pdf" download class="btn btn-primary btn-sm" id="cv-download-active">
+                  Télécharger PDF
+                </a>
+                <a href="cv_latex/cv_fr.tex" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="cv-tex-link">
+                  Source .tex
+                </a>
+              </div>
+            </div>
+            <iframe
+              id="cv-iframe"
+              class="cv-frame"
+              src="assets/cv/CV_Victor_Gierlowski_FR.pdf#view=FitH"
+              title="Aperçu du CV de Victor Gierlowski"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PORTFOLIO TODO / ROADMAP ======================= -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow" id="todo-eyebrow">Suivi &amp; Prochaines Étapes</div>
+            <h2 class="section-title" id="todo-title">TODO — Évolutions prévues du portfolio</h2>
+          </div>
+          <p class="section-subtitle" id="todo-subtitle">
+            Liste structurée des éléments restants à finaliser (ouverture de dépôts GitHub/Unistra, captures additionnelles, avancement du projet M2 VR et stage). Voir aussi <code>TODO.md</code> à la racine.
+          </p>
+        </div>
+
+        <div class="todo-grid" id="todo-grid">
+          <!-- Populated by js/app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Victor Gierlowski</strong> · <span id="footer-note">Master 2 Image &amp; 3D — Université de Strasbourg</span>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:victor.gierlowski@gmail.com">victor.gierlowski@gmail.com</a>
+        <a href="https://github.com/Victor-Gierlowski" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/cv/CV_Victor_Gierlowski_FR.pdf" target="_blank" rel="noopener">CV (FR)</a>
+        <a href="assets/cv/CV_Victor_Gierlowski_EN.pdf" target="_blank" rel="noopener">CV (EN)</a>
+        <a href="TODO.md" target="_blank" rel="noopener">TODO.md</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= PROJECT DETAIL MODAL ======================= -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-topbar">
+        <div class="card-meta" id="modal-eyebrow" style="margin:0;"></div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-content" id="modal-body">
+        <!-- Populated dynamically when a project card is clicked -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/shader-viewport.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
