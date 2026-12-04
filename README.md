@@ -6,7 +6,7 @@ Site statique bilingue (français / anglais) présentant une sélection de trava
 
 - `index.html`, `css/styles.css` : entête latéral fixe, défilement capturé par section (`Projets` / `Parcours & CV`), thèmes clairs adaptatifs (`Master`, `Licence`, `Personnel`, `Tout`)
 - `js/figures.js` : figures et graphes vectoriels générés en JS dans le style LaTeX (`pgfplots`, `TikZ`, `listings`)
-- `js/data.js` : catalogue bilingue (16 projets : 8 Master, 6 Licence, 2 Personnel), parcours et compétences
+- `js/data.js` : catalogue bilingue (17 projets : 8 Master, 7 Licence, 2 Personnel), parcours et compétences
 - `js/app.js` : changement de langue FR/EN, filtrage, navigation clavier/molette entre sections, modales et aperçu CV
 - `assets/` : CV compilés (PDF), rapports de recherche (PDF), captures (et photo de profil optionnelle `assets/images/photo.jpg`)
 - `cv_latex/` : sources LaTeX des CV

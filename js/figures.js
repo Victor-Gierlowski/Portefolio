@@ -351,31 +351,52 @@ window.PORTFOLIO_FIGURES = (function () {
     return svgShell(W, H, g);
   }
 
-  /* 7. L3 ASE & Réseaux : diagramme de séquence TikZ minimaliste */
-  function aseSeqTikz(lang, compact) {
+  /* 7a. L3 ASE POSIX : architecture concurrence + Zorglub33 */
+  function asePosixArch(lang, compact) {
+    const items = [
+      { id: 't1', x: 14, y: 12, w: 102, h: 38, t: 'Thread POSIX A', l: ['pthread_create'] },
+      { id: 't2', x: 244, y: 12, w: 102, h: 38, t: 'Thread POSIX B', l: ['barrières / files'] },
+      { id: 'sy', x: 118, y: 68, w: 124, h: 46, t: 'Synchronisation', l: ['mutex, sem_t, cond'], acc: true },
+      { id: 'shm', x: 14, y: 136, w: 158, h: 46, t: 'Mémoire partagée IPC', l: ['shm_open / mmap / philo'], acc: true },
+      { id: 'z33', x: 188, y: 136, w: 158, h: 46, t: 'Assembleur Zorglub33', l: ['pile, PGCD, coroutines'] }
+    ];
+    const arrows = [
+      ['t1', 'sy', 'lock / wait', false],
+      ['t2', 'sy', 'signal / post', false],
+      ['sy', 'shm', 'section critique', false],
+      ['sy', 'z33', 'appels / bas niveau', true]
+    ];
+    return boxes(360, 215, items, arrows, lang === 'fr' ? 'Concurrence POSIX, IPC partagé et assembleur Zorglub33' : 'POSIX concurrency, shared IPC and Zorglub33 assembly');
+  }
+
+  /* 7b. L3 Réseaux : protocoles fiables UDP (medium) & sockets IPv4/IPv6 */
+  function netProtocolsSeq(lang, compact) {
     const W = compact ? 360 : 400, H = compact ? 215 : 220;
     const cols = compact
-      ? [{ x: 54, label: 'Client' }, { x: 144, label: 'TCPv6' }, { x: 234, label: 'POSIX' }, { x: 312, label: 'SHM/Mutex' }]
-      : [{ x: 64, label: 'Client' }, { x: 176, label: 'Socket TCPv6' }, { x: 288, label: 'Thread POSIX' }, { x: 356, label: 'SHM / Mutex' }];
+      ? [{ x: 56, label: 'Émetteur' }, { x: 180, label: 'Canal (medium)' }, { x: 304, label: 'Récepteur' }]
+      : [{ x: 64, label: 'Émetteur' }, { x: 200, label: 'Canal (medium)' }, { x: 336, label: 'Récepteur' }];
+    if (lang === 'en') {
+      cols[0].label = 'Sender'; cols[1].label = 'Lossy Medium'; cols[2].label = 'Receiver';
+    }
     let g = `<rect width="${W}" height="${H}" fill="#fff"/>`;
-    g += `<defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L8,4 L0,7 z" fill="#222"/></marker></defs>`;
+    g += `<defs><marker id="arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L8,4 L0,7 z" fill="#222"/></marker></defs>`;
     cols.forEach((c) => {
-      g += `<rect x="${c.x - 36}" y="14" width="72" height="20" fill="#fff" stroke="#222" stroke-width="0.85"/>`;
-      g += `<text x="${c.x}" y="27" text-anchor="middle" font-family="${S}" font-size="8.4" font-weight="600" fill="#222">${c.label}</text>`;
-      g += `<line x1="${c.x}" y1="34" x2="${c.x}" y2="${H - 14}" stroke="#888" stroke-dasharray="3,2" stroke-width="0.8"/>`;
+      g += `<rect x="${c.x - 42}" y="12" width="84" height="20" fill="#fff" stroke="#222" stroke-width="0.85"/>`;
+      g += `<text x="${c.x}" y="25" text-anchor="middle" font-family="${S}" font-size="8.2" font-weight="600" fill="#222">${c.label}</text>`;
+      g += `<line x1="${c.x}" y1="32" x2="${c.x}" y2="${H - 22}" stroke="#888" stroke-dasharray="3,2" stroke-width="0.8"/>`;
     });
-    const msgs = [
-      [0, 1, 64, 'getaddrinfo() / connect()', false],
-      [1, 2, 102, 'accept() → pthread_create()', false],
-      [2, 3, 140, 'sem_wait() + mutex_lock()', true],
-      [2, 0, 178, 'send(buf, TCPv6) / ack', false]
-    ];
-    msgs.forEach(([a, b, y, txt, acc]) => {
-      const x1 = cols[a].x, x2 = cols[b].x;
-      const stroke = acc ? 'var(--fig-accent, #2b5b4e)' : '#222';
-      g += `<line x1="${x1}" y1="${y}" x2="${x2 + (x2 > x1 ? -3 : 3)}" y2="${y}" stroke="${stroke}" stroke-width="1.1" marker-end="url(#arr)"/>`;
-      g += `<text x="${(x1 + x2) / 2}" y="${y - 5}" text-anchor="middle" font-family="${M}" font-size="8.2" fill="${stroke}">${txt}</text>`;
-    });
+    const x0 = cols[0].x, xm = cols[1].x, x1 = cols[2].x;
+    g += `<line x1="${x0}" y1="54" x2="${x1 - 4}" y2="54" stroke="#222" stroke-width="1" marker-end="url(#arr2)"/>`;
+    g += `<text x="${(x0 + xm) / 2}" y="49" text-anchor="middle" font-family="${M}" font-size="8" fill="#222">DATA[0] (UDP)</text>`;
+    g += `<line x1="${x1}" y1="80" x2="${x0 + 4}" y2="80" stroke="var(--fig-accent, #2b5b4e)" stroke-width="1" marker-end="url(#arr2)"/>`;
+    g += `<text x="${(x0 + xm) / 2}" y="75" text-anchor="middle" font-family="${M}" font-size="8" fill="var(--fig-accent, #2b5b4e)">ACK[0]</text>`;
+    g += `<line x1="${x0}" y1="108" x2="${xm - 4}" y2="108" stroke="#999" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr2)"/>`;
+    g += `<text x="${xm + 6}" y="111" font-family="${M}" font-size="8" fill="#a33">× ${lang === 'fr' ? 'perte (timeout)' : 'drop (timeout)'}</text>`;
+    g += `<line x1="${x0}" y1="138" x2="${x1 - 4}" y2="138" stroke="var(--fig-accent, #2b5b4e)" stroke-width="1.15" marker-end="url(#arr2)"/>`;
+    g += `<text x="${(x0 + xm) / 2}" y="133" text-anchor="middle" font-family="${M}" font-size="8" fill="var(--fig-accent, #2b5b4e)">${lang === 'fr' ? 'retransm. DATA[1]' : 'resend DATA[1]'}</text>`;
+    g += `<line x1="${x0}" y1="170" x2="${x1 - 4}" y2="170" stroke="#222" stroke-width="1" marker-end="url(#arr2)"/>`;
+    g += `<text x="${xm}" y="165" text-anchor="middle" font-family="${M}" font-size="7.8" fill="#222">${lang === 'fr' ? 'Sockets TCPv6 : transfert fichier & chat' : 'TCPv6 sockets: file transfer & chat'}</text>`;
+    g += `<text x="${W / 2}" y="${H - 7}" text-anchor="middle" font-family="${F}" font-style="italic" font-size="9" fill="#555">${lang === 'fr' ? 'Bit alterné / fenêtre glissante sur UDP et sockets IPv4/IPv6' : 'Alternating bit / sliding window over UDP & IPv4/IPv6 sockets'}</text>`;
     return svgShell(W, H, g);
   }
 
@@ -519,7 +540,8 @@ analyze_summary(__t1, "salary");</pre>
     'sdf-isolines-tikz': sdfIsolinesTikz,
     'opengl-terrain-tikz': openglTerrainTikz,
     'geom3d-wireframe-tikz': geom3dWireframeTikz,
-    'ase-seq-tikz': aseSeqTikz,
+    'ase-posix-arch': asePosixArch,
+    'net-protocols-seq': netProtocolsSeq,
     'arena-set-tikz': arenaSetPlot
   };
 
