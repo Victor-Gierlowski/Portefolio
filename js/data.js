@@ -12,7 +12,7 @@ window.PORTFOLIO_DATA = {
       "domains": [
         "Rendu 3D & OptiX",
         "Interpolation, Bézier & B-Splines",
-        "Traitement d'image (FAIN)",
+        "Imagerie numérique & Traitement d'image",
         "Calcul parallèle (HPC)",
         "Architecture logicielle & C++",
         "Compilation",
@@ -77,7 +77,7 @@ window.PORTFOLIO_DATA = {
       "domains": [
         "3D Rendering & OptiX",
         "Interpolation, Bézier & B-Splines",
-        "Image Processing (FAIN)",
+        "Digital Imaging & Image Processing",
         "Parallel Computing (HPC)",
         "Software Architecture & C++",
         "Compiler Design",
@@ -144,7 +144,7 @@ window.PORTFOLIO_DATA = {
         "role": "Master Informatique — Image et 3D (I3D)",
         "date": "2025 – 2027",
         "org": "UFR de Mathématique et d'Informatique · Université de Strasbourg",
-        "desc": "Rendu & Textures (OptiX), Modélisation géométrique (interpolation, Bézier, B-Splines), Traitement d'image (FAIN), Architecture logicielle & C++ avancé, Calcul parallèle (OpenMP/MPI/AVX2), Compilation, Preuve formelle (Rocq), Réalité virtuelle."
+        "desc": "Rendu & Textures (OptiX), Modélisation géométrique (interpolation, Bézier, B-Splines), Fondements et algorithmes de l'imagerie numérique, Architecture logicielle & C++ avancé, Calcul parallèle (OpenMP/MPI/AVX2), Compilation, Preuve formelle (Rocq), Réalité virtuelle."
       },
       {
         "role": "Licence Informatique",
@@ -176,7 +176,7 @@ window.PORTFOLIO_DATA = {
         "role": "M.Sc. in Computer Science — Image & 3D (I3D)",
         "date": "2025 – 2027",
         "org": "Faculty of Mathematics and Computer Science · University of Strasbourg",
-        "desc": "Physically Based Rendering (OptiX), Geometric Modeling (interpolation, Bézier, B-Splines), Image Processing (FAIN), Software Architecture & C++, Parallel Computing (OpenMP/MPI/AVX2), Compilers, Formal Proof (Rocq), Virtual Reality."
+        "desc": "Physically Based Rendering (OptiX), Geometric Modeling (interpolation, Bézier, B-Splines), Foundations & Algorithms of Digital Imaging, Software Architecture & C++, Parallel Computing (OpenMP/MPI/AVX2), Compilers, Formal Proof (Rocq), Virtual Reality."
       },
       {
         "role": "B.Sc. in Computer Science",
@@ -208,7 +208,7 @@ window.PORTFOLIO_DATA = {
           "OpenGL 4 / GLSL",
           "Compute Shaders",
           "Interpolation, Bézier & B-Splines",
-          "Traitement d'image (FAIN)",
+          "Imagerie numérique & Traitement d'image",
           "QGLViewer",
           "Unity 6 / MetaHuman"
         ]
@@ -260,7 +260,7 @@ window.PORTFOLIO_DATA = {
           "OpenGL 4 / GLSL",
           "Compute Shaders",
           "Interpolation, Bézier & B-Splines",
-          "Image Processing (FAIN)",
+          "Digital Imaging & Image Processing",
           "QGLViewer",
           "Unity 6 / MetaHuman"
         ]
