@@ -6,10 +6,14 @@ window.PORTFOLIO_DATA = {
       "navCv": "Parcours & CV",
       "heroStatus": "Master 2 Informatique — Image & 3D",
       "heroLead": "Travaux de synthèse d'images, géométrie numérique, calcul parallèle, compilation et génie logiciel réalisés à l'Université de Strasbourg et sur des projets personnels.",
+      "statusTitle": "En cours · Master 2 I3D",
+      "statusDesc": "Cursus M2 en cours (diplôme en 2027) avec stage prévu de janvier au 31 juillet 2027.",
+      "domainsTitle": "Domaines principaux",
+      "domains": ["Rendu 3D & OptiX", "Géométrie numérique", "Calcul parallèle (HPC)", "Compilation & C++", "Apprentissage profond", "Réalité virtuelle"],
       "modes": {
         "master": {
           "tab": "Master",
-          "contextDesc": "Projets de Master Image et 3D (2025 – ) : rendu physique, calcul parallèle, quantification, compilation, C++ modulaire et réalité virtuelle."
+          "contextDesc": "Projets de Master Image et 3D (2025 – 2027) : rendu physique, calcul parallèle, quantification, compilation, C++ modulaire et réalité virtuelle."
         },
         "licence": {
           "tab": "Licence",
@@ -26,12 +30,13 @@ window.PORTFOLIO_DATA = {
       },
       "openDetails": "Fiche",
       "submodulesTitle": "Architecture et composants",
-      "cvTitle": "Parcours et CV LaTeX",
+      "cvTitle": "Parcours académique, compétences et CV (PDF / LaTeX)",
+      "cvPeekSub": "Formation 2020–2027, stage de janvier au 31 juillet 2027 et lecture directe des CV français & anglais",
       "footerNote": "Université de Strasbourg",
       "facts": [
-        ["Formation", "M2 Informatique I3D (2025 – )"],
+        ["Formation", "Master Image et 3D (2025 – 2027)"],
         ["Établissement", "Université de Strasbourg"],
-        ["Domaines", "Rendu 3D, HPC, géométrie, systèmes"],
+        ["Stage M2", "Janvier – 31 juillet 2027 (à venir)"],
         ["Langues", "Français (natif), anglais (B2)"]
       ],
       "secContext": "Problème et approche",
@@ -44,10 +49,14 @@ window.PORTFOLIO_DATA = {
       "navCv": "Background & CV",
       "heroStatus": "M.Sc. Year 2 — Image & 3D Graphics",
       "heroLead": "Selected projects in physically based rendering, digital geometry, parallel computing, compiler design and software engineering from the University of Strasbourg and personal work.",
+      "statusTitle": "Ongoing · M.Sc. Year 2",
+      "statusDesc": "M.Sc. coursework in progress (graduating 2027), with an internship scheduled from January to 31 July 2027.",
+      "domainsTitle": "Core fields",
+      "domains": ["3D Rendering & OptiX", "Digital Geometry", "Parallel Computing (HPC)", "Compilers & C++", "Deep Learning", "Virtual Reality"],
       "modes": {
         "master": {
           "tab": "Master's",
-          "contextDesc": "Master's in Image and 3D (2025 – ): path tracing, parallel computing, LLM quantization, compilers, modular C++ and virtual reality."
+          "contextDesc": "Master's in Image and 3D (2025 – 2027): path tracing, parallel computing, LLM quantization, compilers, modular C++ and virtual reality."
         },
         "licence": {
           "tab": "Bachelor's",
@@ -64,12 +73,13 @@ window.PORTFOLIO_DATA = {
       },
       "openDetails": "Entry",
       "submodulesTitle": "Architecture & modules",
-      "cvTitle": "Background & LaTeX CV",
+      "cvTitle": "Academic background, skills & LaTeX CV",
+      "cvPeekSub": "Education 2020–2027, internship Jan – 31 Jul 2027 and embedded French & English CV reader",
       "footerNote": "University of Strasbourg",
       "facts": [
-        ["Programme", "M.Sc. Image & 3D (2025 – )"],
+        ["Programme", "M.Sc. Image & 3D (2025 – 2027)"],
         ["Institution", "University of Strasbourg"],
-        ["Focus", "3D rendering, HPC, geometry, systems"],
+        ["Internship", "Jan – 31 Jul 2027 (upcoming)"],
         ["Languages", "French (native), English (B2)"]
       ],
       "secContext": "Problem and method",
@@ -81,8 +91,14 @@ window.PORTFOLIO_DATA = {
   "timeline": {
     "fr": [
       {
+        "role": "Stage de fin d'études — Master 2 I3D (à venir)",
+        "date": "Janv. – 31 juil. 2027",
+        "org": "Fin de cycle Master 2 · Université de Strasbourg",
+        "desc": "Stage de six mois clôturant le Master Image et 3D (début en janvier 2027, fin le 31 juillet 2027)."
+      },
+      {
         "role": "Master Informatique — Image et 3D (I3D)",
-        "date": "2025 – Présent",
+        "date": "2025 – 2027",
         "org": "UFR de Mathématique et d'Informatique · Université de Strasbourg",
         "desc": "Rendu & Textures (OptiX), Programmation graphique 3D (OpenGL 4), Géométrie numérique (SDF/BVH), Calcul parallèle (OpenMP/MPI/AVX2), Compilation, C++ avancé, Apprentissage pour l'image, Réalité virtuelle."
       },
@@ -107,8 +123,14 @@ window.PORTFOLIO_DATA = {
     ],
     "en": [
       {
+        "role": "End-of-Studies Internship — M.Sc. Year 2 (upcoming)",
+        "date": "Jan – 31 Jul 2027",
+        "org": "Final M.Sc. Requirement · University of Strasbourg",
+        "desc": "Six-month graduation internship closing the Image & 3D Master's degree (January through 31 July 2027)."
+      },
+      {
         "role": "M.Sc. in Computer Science — Image & 3D (I3D)",
-        "date": "2025 – Present",
+        "date": "2025 – 2027",
         "org": "Faculty of Mathematics and Computer Science · University of Strasbourg",
         "desc": "Physically Based Rendering (OptiX), 3D Graphics (OpenGL 4), Digital Geometry (SDF/BVH), Parallel Computing (OpenMP/MPI/AVX2), Compilers, Advanced C++, Deep Learning for Vision, Virtual Reality."
       },
