@@ -447,9 +447,10 @@ window.PORTFOLIO_DATA = {
         ]
       },
       "tech": ["C++", "OpenGL 4", "GLSL", "Compute Shaders", "CMake"],
-      "cardFig": "opengl-terrain-tikz",
+      "cover": "assets/images/master/opengl-terrain-water.png",
       "gallery": [
-        { "fig": "opengl-terrain-tikz", "caption": { "fr": "Coupe géométrique du terrain déplacé par heightmap et du plan d'eau réfléchissant (z = 0).", "en": "Isometric heightmap surface intersected by the reflective water plane (z = 0)." } }
+        { "src": "assets/images/master/opengl-terrain-water.png", "caption": { "fr": "Terrain par heightmap avec eau réfléchissante (distorsion DUDV).", "en": "Heightmap terrain with reflective water (DUDV distortion)." } },
+        { "src": "assets/images/master/opengl-deferred.png", "caption": { "fr": "Rendu différé : passes G-Buffer et éclairage découplé.", "en": "Deferred rendering: G-Buffer passes and decoupled lighting." } }
       ],
       "submodules": {
         "fr": [
