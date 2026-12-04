@@ -4,7 +4,7 @@ window.PORTFOLIO_DATA = {
     "fr": {
       "navProjects": "Projets",
       "navCv": "Parcours & CV",
-      "heroStatus": "Master 2 Informatique — Image & 3D",
+      "heroStatus": "Master 2 Informatique\nImage & 3D",
       "heroLead": "Travaux de synthèse d'images, géométrie numérique, calcul parallèle, compilation et génie logiciel réalisés à l'Université de Strasbourg et sur des projets personnels.",
       "statusTitle": "En cours · Master 2 I3D",
       "statusDesc": "Cursus M2 en cours (diplôme en 2027) avec stage prévu de janvier au 31 juillet 2027.",
@@ -69,7 +69,7 @@ window.PORTFOLIO_DATA = {
     "en": {
       "navProjects": "Projects",
       "navCv": "Background & CV",
-      "heroStatus": "M.Sc. Year 2 — Image & 3D Graphics",
+      "heroStatus": "M.Sc. Computer Science\nImage & 3D Graphics",
       "heroLead": "Selected projects in physically based rendering, digital geometry, parallel computing, compiler design and software engineering from the University of Strasbourg and personal work.",
       "statusTitle": "Ongoing · M.Sc. Year 2",
       "statusDesc": "M.Sc. coursework in progress (graduating 2027), with an internship scheduled from January to 31 July 2027.",
