@@ -1,4 +1,4 @@
-/* Contrôleur du portfolio : langue FR/EN, catégories, fiches détaillées, aperçu des CV */
+/* Contrôleur du portfolio : langue FR/EN, catégories, cartes compactes, fiches détaillées, aperçu des CV */
 (function () {
   const D = window.PORTFOLIO_DATA;
   if (!D) return;
@@ -16,12 +16,12 @@
 
   function counts() {
     const c = { licence: 0, master: 0, perso: 0, all: D.projects.length };
-    D.projects.forEach((p) => c[p.category]++);
+    D.projects.forEach((p) => { if (c[p.category] !== undefined) c[p.category]++; });
     Object.keys(c).forEach((k) => setText('count-' + k, '(' + c[k] + ')'));
   }
 
   function applyMode() {
-    document.body.setAttribute('data-mode', filter === 'all' ? 'master' : filter);
+    document.body.setAttribute('data-mode', filter);
     setText('mode-context-desc', D.ui[lang].modes[filter].contextDesc);
     document.querySelectorAll('.mode-tab').forEach((b) => b.classList.toggle('active', b.dataset.filter === filter));
   }
@@ -30,19 +30,28 @@
     const t = D.ui[lang];
     const list = filter === 'all' ? D.projects : D.projects.filter((p) => p.category === filter);
     $('projects-grid').innerHTML = list.map((p) => {
+      const imgCls = p.coverFit === 'contain' ? ' class="contain-diagram"' : '';
       const media = p.cover
-        ? `<img src="${esc(p.cover)}" alt="" loading="lazy" />`
+        ? `<img src="${esc(p.cover)}" alt="" loading="lazy"${imgCls} />`
         : `<div class="placeholder">${esc(p.tech.slice(0, 3).join(' · '))}</div>`;
-      const badge = p.badge[lang] ? ' · ' + esc(p.badge[lang]) : '';
-      return `<article class="project-card" data-id="${esc(p.id)}" tabindex="0" role="button">
+
+      const catPrefix = filter === 'all' ? t.modes[p.category].tab + ' · ' : '';
+      const metaLabel = catPrefix + ((p.shortPeriod && p.shortPeriod[lang]) || p.period[lang]);
+      const badgeHtml = p.badge && p.badge[lang]
+        ? `<span class="card-badge">${esc(p.badge[lang])}</span>`
+        : '';
+      const cardAbstract = (p.shortSummary && p.shortSummary[lang]) || p.summary[lang];
+      const keyMetrics = (p.metrics[lang] || []).slice(0, 2);
+
+      return `<article class="project-card" data-id="${esc(p.id)}" data-cat="${esc(p.category)}" tabindex="0" role="button">
         <div class="card-media">${media}</div>
         <div class="card-body">
-          <div class="meta">${esc(p.period[lang])}${badge}</div>
+          <div class="meta-row"><span class="meta">${esc(metaLabel)}</span>${badgeHtml}</div>
           <h3 class="card-title">${esc(p.title[lang])}</h3>
-          <p class="card-summary">${esc(p.summary[lang])}</p>
-          <ul class="card-results">${p.metrics[lang].map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+          <p class="card-summary">${esc(cardAbstract)}</p>
+          <ul class="card-results">${keyMetrics.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
           <div class="card-footer">
-            <div class="tech-tags">${p.tech.slice(0, 4).map((x) => `<span class="tech-tag">${esc(x)}</span>`).join('')}</div>
+            <div class="tech-tags">${p.tech.slice(0, 3).map((x) => `<span class="tech-tag">${esc(x)}</span>`).join('')}</div>
             <span class="card-open">${esc(t.openDetails)} →</span>
           </div>
         </div></article>`;
@@ -98,7 +107,7 @@
     const p = D.projects.find((x) => x.id === id);
     if (!p) return;
     const t = D.ui[lang];
-    $('modal-eyebrow').textContent = p.period[lang] + (p.badge[lang] ? ' · ' + p.badge[lang] : '');
+    $('modal-eyebrow').textContent = p.period[lang] + (p.badge && p.badge[lang] ? ' · ' + p.badge[lang] : '');
 
     let figures = '';
     if (p.gallery && p.gallery.length) {
