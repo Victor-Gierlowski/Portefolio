@@ -1,4 +1,4 @@
-/* Données bilingues du portfolio (FR / EN), classées Master → Licence → Personnel. */
+﻿/* Données bilingues du portfolio (FR / EN), classées Master → Licence → Personnel. */
 window.PORTFOLIO_DATA = {
   "ui": {
     "fr": {
@@ -9,7 +9,7 @@ window.PORTFOLIO_DATA = {
       "statusTitle": "En cours · Master 2 I3D",
       "statusDesc": "Cursus M2 en cours (diplôme en 2027) avec stage prévu de janvier au 31 juillet 2027.",
       "domainsTitle": "Domaines principaux",
-      "domains": ["Rendu 3D & OptiX", "Géométrie numérique", "Calcul parallèle (HPC)", "Compilation & C++", "Apprentissage profond", "Réalité virtuelle"],
+      "domains": ["Rendu 3D & OptiX", "Calcul parallèle (HPC)", "Compilation & C++", "Apprentissage profond", "Réalité virtuelle"],
       "modes": {
         "master": {
           "tab": "Master",
@@ -25,7 +25,7 @@ window.PORTFOLIO_DATA = {
         },
         "all": {
           "tab": "Tout",
-          "contextDesc": "Ensemble des dix-sept projets (Master, Licence et Personnel)."
+          "contextDesc": "Ensemble des seize projets (Master, Licence et Personnel)."
         }
       },
       "openDetails": "Fiche",
@@ -52,7 +52,7 @@ window.PORTFOLIO_DATA = {
       "statusTitle": "Ongoing · M.Sc. Year 2",
       "statusDesc": "M.Sc. coursework in progress (graduating 2027), with an internship scheduled from January to 31 July 2027.",
       "domainsTitle": "Core fields",
-      "domains": ["3D Rendering & OptiX", "Digital Geometry", "Parallel Computing (HPC)", "Compilers & C++", "Deep Learning", "Virtual Reality"],
+      "domains": ["3D Rendering & OptiX", "Parallel Computing (HPC)", "Compilers & C++", "Deep Learning", "Virtual Reality"],
       "modes": {
         "master": {
           "tab": "Master's",
@@ -68,7 +68,7 @@ window.PORTFOLIO_DATA = {
         },
         "all": {
           "tab": "All",
-          "contextDesc": "All seventeen featured projects across Master's, Bachelor's and Personal tracks."
+          "contextDesc": "All sixteen featured projects across Master's, Bachelor's and Personal tracks."
         }
       },
       "openDetails": "Entry",
@@ -100,7 +100,7 @@ window.PORTFOLIO_DATA = {
         "role": "Master Informatique — Image et 3D (I3D)",
         "date": "2025 – 2027",
         "org": "UFR de Mathématique et d'Informatique · Université de Strasbourg",
-        "desc": "Rendu & Textures (OptiX), Programmation graphique 3D (OpenGL 4), Géométrie numérique (SDF/BVH), Calcul parallèle (OpenMP/MPI/AVX2), Compilation, C++ avancé, Apprentissage pour l'image, Réalité virtuelle."
+        "desc": "Rendu & Textures (OptiX), Programmation graphique 3D (OpenGL 4), Calcul parallèle (OpenMP/MPI/AVX2), Compilation, C++ avancé, Apprentissage pour l'image, Réalité virtuelle."
       },
       {
         "role": "Licence Informatique",
@@ -132,7 +132,7 @@ window.PORTFOLIO_DATA = {
         "role": "M.Sc. in Computer Science — Image & 3D (I3D)",
         "date": "2025 – 2027",
         "org": "Faculty of Mathematics and Computer Science · University of Strasbourg",
-        "desc": "Physically Based Rendering (OptiX), 3D Graphics (OpenGL 4), Digital Geometry (SDF/BVH), Parallel Computing (OpenMP/MPI/AVX2), Compilers, Advanced C++, Deep Learning for Vision, Virtual Reality."
+        "desc": "Physically Based Rendering (OptiX), 3D Graphics (OpenGL 4), Parallel Computing (OpenMP/MPI/AVX2), Compilers, Advanced C++, Deep Learning for Vision, Virtual Reality."
       },
       {
         "role": "B.Sc. in Computer Science",
@@ -156,13 +156,13 @@ window.PORTFOLIO_DATA = {
   },
   "skills": {
     "fr": [
-      { "title": "Rendu 3D & Géométrie", "items": ["NVIDIA OptiX", "CUDA", "OpenGL 4 / GLSL", "Compute Shaders", "libigl (SDF / BVH)", "QGLViewer", "Unity 6 (URP / XR)", "Unreal MetaHuman"] },
+      { "title": "Rendu 3D & Géométrie", "items": ["NVIDIA OptiX", "CUDA", "OpenGL 4 / GLSL", "Compute Shaders", "QGLViewer", "Unity 6 (URP / XR)", "Unreal MetaHuman"] },
       { "title": "HPC, Compilation & Systèmes", "items": ["C / C++17", "OpenMP", "MPI", "AVX2 / FMA SIMD", "Flex & Bison", "Pthreads / POSIX", "Sockets IPv4/IPv6", "CMake / Linux"] },
       { "title": "IA & Vision", "items": ["PyTorch", "TensorFlow / Keras", "llama.cpp / GGUF", "Quantification PTQ", "Scikit-Learn", "Python"] },
       { "title": "Logiciel, Web & Doc", "items": ["Node.js / Socket.IO", "React & Redux", "SDL2", "C# (.NET 8 / Harmony)", "Git / CI", "LaTeX"] }
     ],
     "en": [
-      { "title": "3D Rendering & Geometry", "items": ["NVIDIA OptiX", "CUDA", "OpenGL 4 / GLSL", "Compute Shaders", "libigl (SDF / BVH)", "QGLViewer", "Unity 6 (URP / XR)", "Unreal MetaHuman"] },
+      { "title": "3D Rendering & Geometry", "items": ["NVIDIA OptiX", "CUDA", "OpenGL 4 / GLSL", "Compute Shaders", "QGLViewer", "Unity 6 (URP / XR)", "Unreal MetaHuman"] },
       { "title": "HPC, Compilers & Systems", "items": ["C / C++17", "OpenMP", "MPI", "AVX2 / FMA SIMD", "Flex & Bison", "Pthreads / POSIX", "IPv4/IPv6 Sockets", "CMake / Linux"] },
       { "title": "AI & Computer Vision", "items": ["PyTorch", "TensorFlow / Keras", "llama.cpp / GGUF", "PTQ Quantization", "Scikit-Learn", "Python"] },
       { "title": "Software, Web & Writing", "items": ["Node.js / Socket.IO", "React & Redux", "SDL2", "C# (.NET 8 / Harmony)", "Git / CI", "LaTeX"] }
@@ -350,10 +350,11 @@ window.PORTFOLIO_DATA = {
         ]
       },
       "tech": ["C++17", "SDL2", "JSON", "QuadTree", "CMake"],
-      "cardFig": "tower-waves-pgfplot",
+      "cardFig": "tower-objects",
       "gallery": [
+        { "fig": "tower-objects", "caption": { "fr": "Objets du moteur et relations entre Session, TowerTree, Tower, Augment, Projectile, Enemy et QuadTree.", "en": "Engine objects and relations between Session, TowerTree, Tower, Augment, Projectile, Enemy and QuadTree." } },
+        { "fig": "tower-json", "caption": { "fr": "Fichiers JSON/TXT chargés au démarrage et structure N-aire des améliorations (sniper.json).", "en": "JSON/TXT files loaded at startup and N-ary upgrade structure (sniper.json)." } },
         { "fig": "tower-waves-pgfplot", "caption": { "fr": "Courbes d'effectifs issues de waveCreator.json : Q(r) = Q0 + ⌊a·r⌋ + ⌊r^b⌋ (r = 1…10).", "en": "Procedural wave growth evaluated directly from waveCreator.json: Q(r) = Q0 + ⌊a·r⌋ + ⌊r^b⌋." } },
-        { "fig": "tower-tree-tikz", "caption": { "fr": "Arbre N-aire d'améliorations et d'augments extrait de Ressources/Towers/sniper.json.", "en": "Branching upgrade and Augment tree parsed from Ressources/Towers/sniper.json." } }
       ],
       "submodules": {
         "fr": [
@@ -413,51 +414,6 @@ window.PORTFOLIO_DATA = {
         "en": [
           { "tag": "Grammar", "title": "Flex lexer & Bison LALR parser", "desc": "Covers source, schema, associate, filter where, arithmetic compute expressions, four join types and statistical analyze blocks." },
           { "tag": "Codegen", "title": "Chained symbol tables & gencode()", "desc": "Three hash tables (sources, schemas, tables) tracking column types (integer, float, string) to emit typed C runtime calls." }
-        ]
-      },
-      "links": []
-    },
-    {
-      "id": "digital-geometry-sdf",
-      "category": "master",
-      "shortPeriod": { "fr": "M1 · Géométrie SDF", "en": "M.Sc. Y1 · SDF Geometry" },
-      "period": { "fr": "Master 1 I3D · Géométrie Numérique", "en": "M.Sc. Year 1 · Digital Geometry" },
-      "badge": { "fr": "", "en": "" },
-      "title": {
-        "fr": "Modeleur de surfaces implicites (SDF, BVH, Marching Cubes)",
-        "en": "Implicit Surface Modeler (SDF, BVH, Marching Cubes)"
-      },
-      "shortSummary": {
-        "fr": "Éditeur C++ par champs de distance signée : opérations booléennes lissées (SmoothUnion), élagage BVH, manipulateurs 3D ImGuizmo et Marching Cubes.",
-        "en": "Interactive C++ signed distance field modeler with SmoothUnion CSG, BVH spatial pruning, ImGuizmo handles and libigl Marching Cubes meshing."
-      },
-      "summary": {
-        "fr": "Modeleur interactif permettant de sculpter et combiner des volumes décrits analytiquement par leur fonction de distance signée sans passer par une modélisation polygonale directe, tout en maintenant une mise à jour interactive du maillage reconstruit.",
-        "en": "Interactive volume modeler composing analytic shapes through signed distance fields rather than direct vertex editing, while maintaining interactive triangle-mesh reconstruction."
-      },
-      "metrics": {
-        "fr": [
-          "Mise à jour interactive de la fusion lissée et de la résolution de grille Marching Cubes directement dans l'interface Dear ImGui.",
-          "Prise en charge exacte des rotations et facteurs d'échelle locaux dans les nœuds BVH lors de la manipulation par ImGuizmo."
-        ],
-        "en": [
-          "Interactive tuning of smooth blend radii and Marching Cubes grid precision inside Dear ImGui.",
-          "Accurate inverse local rigid/scale transforms across nested BVH CSG nodes edited with ImGuizmo."
-        ]
-      },
-      "tech": ["C++", "libigl", "Eigen", "ImGui / ImGuizmo", "OpenGL"],
-      "cardFig": "sdf-isolines-tikz",
-      "gallery": [
-        { "fig": "sdf-isolines-tikz", "caption": { "fr": "Lignes de niveau d'une SmoothUnion (f = 0 en trait fort) et boîtes englobantes BVH calculées par Marching Squares.", "en": "Level sets of a SmoothUnion field (f = 0 highlighted) with BVH bounding boxes traced via Marching Squares." } }
-      ],
-      "submodules": {
-        "fr": [
-          { "tag": "CSG & BVH", "title": "Arbre GeoNum::BVH & primitives analytiques", "desc": "Élagage par boîtes englobantes [GetMin, GetMax], primitives Sphere/Torus/Box et opérateurs Union, Intersection, Différence et SmoothUnion." },
-          { "tag": "Maillage", "title": "Extraction isosurface libigl", "desc": "Échantillonnage sur grille 3D bornée par la BVH et extraction du niveau zéro f(p) = 0 par Marching Cubes." }
-        ],
-        "en": [
-          { "tag": "CSG & BVH", "title": "GeoNum::BVH tree & analytic primitives", "desc": "AABB pruning bounds [GetMin, GetMax] wrapping Sphere, Torus and Box shapes under Union, Intersection, Difference and SmoothUnion." },
-          { "tag": "Meshing", "title": "libigl Marching Cubes extraction", "desc": "Evaluates bounded 3D grids on the BVH root to polygonize the zero-isosurface f(p) = 0." }
         ]
       },
       "links": []
@@ -781,9 +737,11 @@ window.PORTFOLIO_DATA = {
         ]
       },
       "tech": ["C++", "OpenGL", "QGLViewer", "Qt", "GLSL"],
-      "cardFig": "geom3d-wireframe-tikz",
+      "cover": "assets/images/licence/geo3D_revolution.png",
       "gallery": [
-        { "fig": "geom3d-wireframe-tikz", "caption": { "fr": "Maillage indexé généré par balayage angulaire d'un profil 2D autour de l'axe Δ.", "en": "Indexed triangle mesh produced by sweeping a 2D profile around axis Δ." } }
+        { "src": "assets/images/licence/geo3D_revolution.png", "caption": { "fr": "Surface de révolution générée par balayage angulaire d'un profil 2D (MeshTri).", "en": "Surface of revolution swept from a 2D profile (MeshTri)." } },
+        { "src": "assets/images/licence/geo3DTriangulation.png", "caption": { "fr": "Triangulation d'un polygone 2D.", "en": "2D polygon triangulation." } },
+        { "src": "assets/images/licence/geo3D_transformation_bras_articuler_par_matrice_et_forme_primitive.png", "caption": { "fr": "Bras articulé construit par composition de matrices 4×4 et de formes primitives.", "en": "Articulated arm built by composing 4×4 matrices and primitive shapes." } }
       ],
       "submodules": {
         "fr": [
@@ -976,9 +934,10 @@ window.PORTFOLIO_DATA = {
         ]
       },
       "tech": ["JavaScript", "Python", "Flask", "LCU API", "WebSockets"],
-      "cardFig": "arena-set-tikz",
+      "cover": "assets/images/perso/league_arena.png",
       "gallery": [
-        { "fig": "arena-set-tikz", "caption": { "fr": "Réduction progressive du catalogue Data Dragon par croisements avec l'état local et l'API LCU.", "en": "Progressive filtering from Data Dragon roster down to session-available LCU picks and anvil bonuses." } }
+        { "src": "assets/images/perso/league_arena.png", "caption": { "fr": "Interface du suivi League Arena (champions à faire / validés).", "en": "League Arena tracker interface (todo / done champions)." } },
+        { "fig": "lcu-bridge", "caption": { "fr": "Communication entre le client LoL (LCU), le serveur local Flask et la page statique hébergée sur GitHub Pages.", "en": "Communication between the LoL client (LCU), the local Flask server and the static GitHub Pages site." } }
       ],
       "submodules": {
         "fr": [

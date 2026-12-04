@@ -410,3 +410,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .pkg { grid-template-columns: 1fr; gap: .2rem; }
   .cv-peek-cta { display: none; }
 }
+
+/* En-tête de projets à hauteur fixe quel que soit l'onglet */
+.projects-toolbar { height: 76px; overflow: hidden; display: flex; align-items: center; }
+.toolbar-inner { width: 100%; flex-wrap: nowrap; }
+.mode-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; line-height: 1.35; flex: 1; text-align: right; }
+@media (max-width: 960px) { .projects-toolbar { height: auto; } .toolbar-inner { flex-wrap: wrap; } .mode-desc { text-align: left; } }

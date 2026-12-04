@@ -425,7 +425,93 @@ analyze_summary(__t1, "salary");</pre>
     </div>`;
   }
 
+  /* Boîtes + flèches génériques style TikZ */
+  function boxes(W, H, items, arrows, cap) {
+    let g = `<rect width="${W}" height="${H}" fill="#fff"/><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L8,4 L0,7 z" fill="#333"/></marker></defs>`;
+    const by = {};
+    items.forEach((b) => { by[b.id] = b; });
+    arrows.forEach(([a, b, label, dash]) => {
+      const A = by[a], B = by[b];
+      const ax = A.x + A.w / 2, ay = A.y + A.h / 2, bx = B.x + B.w / 2, by2 = B.y + B.h / 2;
+      let x1 = ax, y1 = ay, x2 = bx, y2 = by2;
+      if (Math.abs(bx - ax) > Math.abs(by2 - ay)) { x1 = bx > ax ? A.x + A.w : A.x; x2 = bx > ax ? B.x : B.x + B.w; }
+      else { y1 = by2 > ay ? A.y + A.h : A.y; y2 = by2 > ay ? B.y : B.y + B.h; }
+      g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#333" stroke-width="0.9"${dash ? ' stroke-dasharray="3,2"' : ''} marker-end="url(#ah)"/>`;
+      if (label) g += `<text x="${(x1 + x2) / 2 + 3}" y="${(y1 + y2) / 2 - 3}" font-family="${S}" font-size="7.6" fill="#555">${esc(label)}</text>`;
+    });
+    items.forEach((b) => {
+      g += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="#fff" stroke="${b.acc ? 'var(--fig-accent, #8a4b2a)' : '#333'}" stroke-width="${b.acc ? 1.2 : 0.9}"/>`;
+      g += `<text x="${b.x + b.w / 2}" y="${b.y + 12}" text-anchor="middle" font-family="${M}" font-size="8.6" font-weight="700" fill="#222">${esc(b.t)}</text>`;
+      (b.l || []).forEach((ln, i) => {
+        g += `<text x="${b.x + 6}" y="${b.y + 25 + i * 10}" font-family="${M}" font-size="7.4" fill="#555">${esc(ln)}</text>`;
+      });
+    });
+    if (cap) g += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-family="${F}" font-style="italic" font-size="9" fill="#555">${esc(cap)}</text>`;
+    return svgShell(W, H, g);
+  }
+
+  /* Tower Defense : diagramme des objets (classes) */
+  function towerObjects(lang, compact) {
+    const items = [
+      { id: 's', x: 130, y: 10, w: 100, h: 34, t: 'Session', l: ['vague, argent, PV'], acc: true },
+      { id: 'm', x: 10, y: 10, w: 80, h: 34, t: 'Map', l: ['map*.txt'] },
+      { id: 'tt', x: 10, y: 80, w: 100, h: 46, t: 'TowerTree', l: ['UpgradeNode*', 'Towers/*.json'], acc: true },
+      { id: 't', x: 130, y: 80, w: 100, h: 46, t: 'Tower', l: ['niveau, XP', 'Augment[]'] },
+      { id: 'a', x: 250, y: 80, w: 100, h: 46, t: 'Augment', l: ['hooks prefix /', 'postfix'], acc: true },
+      { id: 'p', x: 250, y: 150, w: 100, h: 34, t: 'Projectile', l: ['Effect[]'] },
+      { id: 'eb', x: 10, y: 150, w: 100, h: 46, t: 'EnemyBlueprint', l: ['Enemies/*.json', 'waveCreator'] },
+      { id: 'e', x: 130, y: 150, w: 100, h: 34, t: 'Enemy', l: ['Effect[]'] },
+      { id: 'q', x: 250, y: 10, w: 100, h: 34, t: 'QuadTree', l: ['requêtes de portée'] }
+    ];
+    const arrows = [['s', 'm'], ['s', 'q'], ['s', 'tt', 'instancie'], ['tt', 't', 'crée'], ['t', 'a', 'possède'], ['t', 'p', 'tire'], ['eb', 'e', 'crée'], ['p', 'e', 'touche', true], ['q', 'e', '', true], ['s', 't']];
+    return boxes(360, compact ? 215 : 215, items, arrows, lang === 'fr' ? 'Objets du moteur et relations' : 'Engine objects and relations');
+  }
+
+  /* Tower Defense : fichiers JSON et structure des améliorations */
+  function towerJson(lang) {
+    const W = 460, H = 215;
+    let g = `<rect width="${W}" height="${H}" fill="#fff"/>`;
+    const files = [['Towers/sniper.json', 'baseRange, baseDamage, baseAs,'], ['', 'formes[], upgrades{name,cost,'], ['', 'augments[], children[]}'], ['Enemies/E_Fast.json', 'vitesse, PV, armure, vol, couleur'], ['waveCreator.json', 'type, baseQuantity, linear,'], ['', 'exponentialScaler'], ['map1.txt', 'grille : chemin / tour / mur']];
+    g += `<rect x="10" y="12" width="190" height="168" fill="#fff" stroke="#333" stroke-width="0.9"/>`;
+    let y = 28;
+    files.forEach(([n, d]) => {
+      if (n) { y += 4; g += `<text x="18" y="${y}" font-family="${M}" font-size="8.8" font-weight="700" fill="var(--fig-accent, #8a4b2a)">${n}</text>`; y += 11; }
+      g += `<text x="26" y="${y}" font-family="${M}" font-size="7.8" fill="#555">${esc(d)}</text>`; y += 11;
+    });
+    g += `<defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L8,4 L0,7 z" fill="#333"/></marker></defs>`;
+    g += `<line x1="200" y1="96" x2="232" y2="96" stroke="#333" marker-end="url(#ah2)"/>`;
+    g += `<text x="216" y="90" text-anchor="middle" font-family="${M}" font-size="7" fill="#555">load</text>`;
+    /* arbre d'upgrades */
+    const N = [[345, 24, 'Base (100$)'], [290, 76, 'Heavy (150$)'], [400, 76, 'Scope (200$)'], [262, 128, 'Anti-Mat.'], [320, 128, 'Headhunter'], [380, 128, 'Eagle Eye'], [434, 128, 'Sky Watcher']];
+    [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]].forEach(([a, b]) => {
+      g += `<line x1="${N[a][0]}" y1="${N[a][1] + 9}" x2="${N[b][0]}" y2="${N[b][1] - 9}" stroke="#444" stroke-width="0.8"/>`;
+    });
+    N.forEach(([x, yy, t]) => {
+      g += `<rect x="${x - 28}" y="${yy - 9}" width="56" height="18" fill="#fff" stroke="var(--fig-accent, #8a4b2a)" stroke-width="0.9"/>`;
+      g += `<text x="${x}" y="${yy + 3}" text-anchor="middle" font-family="${S}" font-size="7.4" fill="#222">${t}</text>`;
+    });
+    g += `<text x="345" y="172" text-anchor="middle" font-family="${F}" font-style="italic" font-size="9" fill="#555">UpgradeNode : arbre N-aire, augments par nœud</text>`;
+    g += `<text x="${W / 2}" y="${H - 12}" text-anchor="middle" font-family="${F}" font-style="italic" font-size="9.5" fill="#555">${lang === 'fr' ? 'Fichiers de configuration → TowerTree::loadFromFile' : 'Config files → TowerTree::loadFromFile'}</text>`;
+    return svgShell(W, H, g);
+  }
+
+  /* League Arena : communication client LCU / serveur local / GitHub Pages statique */
+  function lcuBridge(lang, compact) {
+    const items = [
+      { id: 'lol', x: 8, y: 70, w: 100, h: 64, t: 'Client LoL', l: ['LCU HTTPS+WS', 'lockfile : port, mdp'], acc: false },
+      { id: 'srv', x: 130, y: 70, w: 100, h: 64, t: 'Serveur local', l: ['Flask 127.0.0.1:5000', 'CORS autorisé'], acc: true },
+      { id: 'web', x: 252, y: 70, w: 100, h: 64, t: 'Page statique', l: ['GitHub Pages', 'localStorage'] },
+      { id: 'gh', x: 252, y: 10, w: 100, h: 34, t: 'GitHub', l: ['hébergement HTTPS'] }
+    ];
+    const arrows = [['srv', 'lol', 'lit lockfile + GET', false], ['web', 'srv', 'fetch /api/...', false], ['gh', 'web', 'sert HTML/JS', true]];
+    let svg = boxes(360, 215, items, arrows, lang === 'fr' ? 'Les requêtes partent du navigateur, pas de GitHub' : 'Requests originate from the browser, not GitHub');
+    return svg;
+  }
+
   const builders = {
+    'tower-objects': towerObjects,
+    'tower-json': (l) => towerJson(l),
+    'lcu-bridge': lcuBridge,
     'strasgpt-pgfplot': strasgptPlot,
     'tower-waves-pgfplot': towerWavesPlot,
     'tower-tree-tikz': (lang) => towerTreeTikz(lang),
