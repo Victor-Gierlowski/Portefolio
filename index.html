@@ -17,17 +17,32 @@
 
   <div class="app-shell">
     <aside class="side-rail" aria-label="Présentation et navigation">
-      <div class="rail-top">
-        <div class="rail-brand-row">
-          <span class="brand">Victor Gierlowski</span>
-          <div class="lang-switch" role="group" aria-label="Langue">
-            <button type="button" class="lang-btn active" data-lang="fr">FR</button>
-            <button type="button" class="lang-btn" data-lang="en">EN</button>
-          </div>
+      <div class="rail-identity">
+        <div class="rail-photo" title="assets/images/photo.jpg">
+          <img src="assets/images/photo.jpg" alt="Victor Gierlowski" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="rail-photo-fallback" aria-hidden="true"><span>VG</span></div>
         </div>
-        <p class="eyebrow" id="hero-status"></p>
-        <p class="rail-lead" id="hero-lead"></p>
+        <div class="rail-id-meta">
+          <div class="rail-brand-row">
+            <span class="brand">Victor Gierlowski</span>
+            <div class="lang-switch" role="group" aria-label="Langue">
+              <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+              <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
+          </div>
+          <p class="eyebrow" id="hero-status"></p>
+        </div>
       </div>
+
+      <div class="rail-status-box">
+        <div class="rail-status-head">
+          <span class="status-dot" aria-hidden="true"></span>
+          <strong id="rail-status-title"></strong>
+        </div>
+        <p id="rail-status-desc"></p>
+      </div>
+
+      <p class="rail-lead" id="hero-lead"></p>
 
       <nav class="rail-nav" aria-label="Sections">
         <button type="button" class="rail-nav-btn active" id="nav-sec-projects" data-section="projects">
@@ -42,6 +57,11 @@
 
       <dl class="facts" id="hero-facts"></dl>
 
+      <div class="rail-domains-wrap" id="rail-domains-wrap">
+        <h4 id="rail-domains-title">Domaines</h4>
+        <div class="rail-domain-tags" id="rail-domains"></div>
+      </div>
+
       <div class="rail-footer">
         <div class="rail-links">
           <a href="assets/cv/CV_Victor_Gierlowski_FR.pdf" target="_blank" rel="noopener" id="cta-cv-fr">CV FR (PDF)</a>
@@ -49,7 +69,7 @@
         </div>
         <div class="rail-links">
           <a href="https://github.com/Victor-Gierlowski" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="mailto:victor.gierlowski@gmail.com">Mail</a>
+          <a href="mailto:victor.gierlowski@gmail.com">victor.gierlowski@gmail.com</a>
         </div>
       </div>
     </aside>
@@ -58,54 +78,65 @@
       <div class="deck-track" id="deck-track">
         <section class="deck-panel projects-panel" id="projects">
           <div class="projects-toolbar">
-            <div class="mode-tabs" role="tablist">
-              <button type="button" class="mode-tab active" data-filter="master" role="tab"><span id="tab-master">Master</span> <span class="mode-count" id="count-master"></span></button>
-              <button type="button" class="mode-tab" data-filter="licence" role="tab"><span id="tab-licence">Licence</span> <span class="mode-count" id="count-licence"></span></button>
-              <button type="button" class="mode-tab" data-filter="perso" role="tab"><span id="tab-perso">Personnel</span> <span class="mode-count" id="count-perso"></span></button>
-              <button type="button" class="mode-tab" data-filter="all" role="tab"><span id="tab-all">Tout</span> <span class="mode-count" id="count-all"></span></button>
+            <div class="panel-inner toolbar-inner">
+              <div class="mode-tabs" role="tablist">
+                <button type="button" class="mode-tab active" data-filter="master" role="tab"><span id="tab-master">Master</span> <span class="mode-count" id="count-master"></span></button>
+                <button type="button" class="mode-tab" data-filter="licence" role="tab"><span id="tab-licence">Licence</span> <span class="mode-count" id="count-licence"></span></button>
+                <button type="button" class="mode-tab" data-filter="perso" role="tab"><span id="tab-perso">Personnel</span> <span class="mode-count" id="count-perso"></span></button>
+                <button type="button" class="mode-tab" data-filter="all" role="tab"><span id="tab-all">Tout</span> <span class="mode-count" id="count-all"></span></button>
+              </div>
+              <p class="mode-desc" id="mode-context-desc"></p>
             </div>
-            <p class="mode-desc" id="mode-context-desc"></p>
           </div>
           <div class="projects-scroll" id="projects-scroll">
-            <div class="projects-grid" id="projects-grid"></div>
+            <div class="panel-inner">
+              <div class="projects-grid" id="projects-grid"></div>
+            </div>
           </div>
         </section>
 
         <section class="deck-panel cv-panel" id="cv">
           <div class="cv-peek-bar" id="cv-peek-bar" role="button" tabindex="0" aria-controls="cv">
-            <span class="cv-peek-left">
-              <span class="cv-peek-idx">02</span>
-              <strong id="cv-title">Parcours et CV LaTeX</strong>
-            </span>
-            <span class="cv-peek-hint" id="cv-peek-hint"></span>
+            <div class="panel-inner peek-inner">
+              <div class="cv-peek-left">
+                <span class="cv-peek-idx">02</span>
+                <div>
+                  <strong id="cv-title">Parcours et CV LaTeX</strong>
+                  <p class="cv-peek-sub" id="cv-peek-sub"></p>
+                </div>
+              </div>
+              <span class="cv-peek-cta" id="cv-peek-hint"></span>
+            </div>
           </div>
           <div class="cv-scroll" id="cv-scroll">
-            <div class="cv-grid">
-              <div>
-                <div class="timeline-list" id="timeline-list"></div>
-                <div class="skills-matrix" id="skills-matrix"></div>
-              </div>
-              <div class="cv-preview-box">
-                <div class="cv-tabs">
-                  <div class="lang-switch">
-                    <button type="button" class="lang-btn active" data-cv="fr" id="cv-tab-fr">Français</button>
-                    <button type="button" class="lang-btn" data-cv="en" id="cv-tab-en">English</button>
-                  </div>
-                  <span>
-                    <a href="assets/cv/CV_Victor_Gierlowski_FR.pdf" download id="cv-download-active">PDF</a> ·
-                    <a href="cv_latex/cv_fr.tex" target="_blank" rel="noopener" id="cv-tex-link">.tex</a>
-                  </span>
+            <div class="panel-inner cv-inner">
+              <div class="cv-grid">
+                <div>
+                  <div class="timeline-list" id="timeline-list"></div>
+                  <div class="skills-matrix" id="skills-matrix"></div>
                 </div>
-                <iframe id="cv-iframe" class="cv-frame" src="assets/cv/CV_Victor_Gierlowski_FR.pdf#view=FitH" title="CV"></iframe>
+                <div class="cv-preview-box">
+                  <div class="cv-tabs">
+                    <div class="lang-switch">
+                      <button type="button" class="lang-btn active" data-cv="fr" id="cv-tab-fr">Français</button>
+                      <button type="button" class="lang-btn" data-cv="en" id="cv-tab-en">English</button>
+                    </div>
+                    <span>
+                      <a href="assets/cv/CV_Victor_Gierlowski_FR.pdf" download id="cv-download-active">PDF</a> ·
+                      <a href="cv_latex/cv_fr.tex" target="_blank" rel="noopener" id="cv-tex-link">.tex</a>
+                    </span>
+                  </div>
+                  <iframe id="cv-iframe" class="cv-frame" src="assets/cv/CV_Victor_Gierlowski_FR.pdf#view=FitH" title="CV"></iframe>
+                </div>
               </div>
+              <footer class="panel-footer">
+                <span><strong>Victor Gierlowski</strong> · <span id="footer-note">Université de Strasbourg</span></span>
+                <span>
+                  <a href="mailto:victor.gierlowski@gmail.com">victor.gierlowski@gmail.com</a> ·
+                  <a href="https://github.com/Victor-Gierlowski" target="_blank" rel="noopener">GitHub</a>
+                </span>
+              </footer>
             </div>
-            <footer class="panel-footer">
-              <span><strong>Victor Gierlowski</strong> · <span id="footer-note">Université de Strasbourg</span></span>
-              <span>
-                <a href="mailto:victor.gierlowski@gmail.com">victor.gierlowski@gmail.com</a> ·
-                <a href="https://github.com/Victor-Gierlowski" target="_blank" rel="noopener">GitHub</a>
-              </span>
-            </footer>
           </div>
         </section>
       </div>

@@ -39,7 +39,7 @@
     $('nav-sec-projects')?.classList.toggle('active', activeSection === 'projects');
     $('nav-sec-cv')?.classList.toggle('active', activeSection === 'cv');
     const hint = activeSection === 'projects'
-      ? (lang === 'fr' ? '↓ Scroller ou cliquer pour ouvrir' : '↓ Scroll or click to open')
+      ? (lang === 'fr' ? 'Voir le CV ↓' : 'Open CV ↓')
       : (lang === 'fr' ? '↑ Retour aux projets' : '↑ Back to projects');
     setText('cv-peek-hint', hint);
   }
@@ -115,11 +115,16 @@
     setText('nav-cv', t.navCv);
     setText('hero-status', t.heroStatus);
     setText('hero-lead', t.heroLead);
+    setText('rail-status-title', t.statusTitle);
+    setText('rail-status-desc', t.statusDesc);
+    setText('rail-domains-title', t.domainsTitle);
+    $('rail-domains').innerHTML = t.domains.map((d) => `<span class="rail-domain-tag">${esc(d)}</span>`).join('');
     setText('cta-cv-fr', lang === 'fr' ? 'CV FR (PDF)' : 'French CV (PDF)');
     setText('cta-cv-en', lang === 'fr' ? 'CV EN (PDF)' : 'English CV (PDF)');
     $('hero-facts').innerHTML = t.facts.map((f) => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('');
     ['master', 'licence', 'perso', 'all'].forEach((k) => setText('tab-' + k, t.modes[k].tab));
     setText('cv-title', t.cvTitle);
+    setText('cv-peek-sub', t.cvPeekSub);
     setText('cv-tab-fr', lang === 'fr' ? 'Français' : 'French');
     setText('cv-tab-en', lang === 'fr' ? 'Anglais' : 'English');
     setText('footer-note', t.footerNote);
@@ -199,7 +204,6 @@
     $('project-modal').setAttribute('aria-hidden', 'true');
   }
 
-  /* Gestion du scroll « grab » par section : on scrolle d'abord la section courante, puis un scroll au bout bascule vers l'autre */
   function handleDeckWheel(e) {
     if (!isDesktopDeck() || openId) return;
     const now = performance.now();
