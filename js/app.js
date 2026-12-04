@@ -1,506 +1,160 @@
-/* ==========================================================================
-   Victor Gierlowski — Portfolio Interactive Controller
-   Handles FR/EN i18n, Mode Switching (Master | Licence | Perso | All),
-   Project Card Rendering, Detail Modal + Image Carousel, and CV Switcher
-   ========================================================================== */
-
+/* Contrôleur du portfolio : langue FR/EN, catégories, fiches détaillées, aperçu des CV */
 (function () {
-  const DATA = window.PORTFOLIO_DATA;
-  if (!DATA) return;
+  const D = window.PORTFOLIO_DATA;
+  if (!D) return;
 
-  // State
-  const savedLang = localStorage.getItem('vg_lang');
-  let currentLang = savedLang === 'en' || savedLang === 'fr'
-    ? savedLang
-    : ((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+  const saved = localStorage.getItem('vg_lang');
+  let lang = saved === 'en' || saved === 'fr' ? saved : ((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+  let filter = 'licence';
+  let cvLang = lang;
+  let openId = null;
+  let slide = 0;
 
-  let currentFilter = 'master'; // Default focus on Master & Rendering per user request
-  let activeCvLang = currentLang;
-  let openProjectId = null;
-  let activeSlideIdx = 0;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const setText = (id, t) => { const e = $(id); if (e && t !== undefined) e.textContent = t; };
 
-  // DOM Elements
-  const body = document.body;
-  const projectsGrid = document.getElementById('projects-grid');
-  const heroStats = document.getElementById('hero-stats');
-  const timelineList = document.getElementById('timeline-list');
-  const skillsMatrix = document.getElementById('skills-matrix');
-  const todoGrid = document.getElementById('todo-grid');
-
-  const modal = document.getElementById('project-modal');
-  const modalBody = document.getElementById('modal-body');
-  const modalEyebrow = document.getElementById('modal-eyebrow');
-  const modalCloseBtn = document.getElementById('modal-close-btn');
-
-  const cvIframe = document.getElementById('cv-iframe');
-  const cvDownloadBtn = document.getElementById('cv-download-active');
-  const cvTexLink = document.getElementById('cv-tex-link');
-
-  function setText(id, text) {
-    const el = document.getElementById(id);
-    if (el && text !== undefined) el.textContent = text;
+  function counts() {
+    const c = { licence: 0, master: 0, perso: 0, all: D.projects.length };
+    D.projects.forEach((p) => c[p.category]++);
+    Object.keys(c).forEach((k) => setText('count-' + k, '(' + c[k] + ')'));
   }
 
-  function setHtml(id, html) {
-    const el = document.getElementById(id);
-    if (el && html !== undefined) el.innerHTML = html;
+  function applyMode() {
+    document.body.setAttribute('data-mode', filter === 'all' ? 'master' : filter);
+    setText('mode-context-desc', D.ui[lang].modes[filter].contextDesc);
+    document.querySelectorAll('.mode-tab').forEach((b) => b.classList.toggle('active', b.dataset.filter === filter));
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  /* ------------------------------------------------------------------------
-     Category Counts
-     ------------------------------------------------------------------------ */
-  function updateCounts() {
-    const counts = { master: 0, licence: 0, perso: 0, all: DATA.projects.length };
-    DATA.projects.forEach((p) => {
-      if (counts[p.category] !== undefined) counts[p.category]++;
-    });
-    setText('count-master', counts.master);
-    setText('count-licence', counts.licence);
-    setText('count-perso', counts.perso);
-    setText('count-all', counts.all);
-  }
-
-  /* ------------------------------------------------------------------------
-     Visual Theme & Mode Context
-     ------------------------------------------------------------------------ */
-  function applyModeTheme() {
-    const visualMode = currentFilter === 'all' ? 'master' : currentFilter;
-    body.setAttribute('data-mode', visualMode);
-
-    if (typeof window.setViewportShaderMode === 'function') {
-      window.setViewportShaderMode(visualMode);
-    }
-
-    const t = DATA.ui[currentLang];
-    const modeInfo = t.modes[currentFilter] || t.modes.master;
-    setText('mode-context-title', modeInfo.contextTitle);
-    setText('mode-context-desc', modeInfo.contextDesc);
-    setHtml('hud-shader-label', modeInfo.shaderLabel);
-    setText('hud-hint', modeInfo.shaderHint);
-    setText('hud-param-label', modeInfo.paramLabel);
-
-    document.querySelectorAll('.mode-tab').forEach((btn) => {
-      const isAct = btn.getAttribute('data-filter') === currentFilter;
-      btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Render Card Media (Image or Structured Graphic Preview)
-     ------------------------------------------------------------------------ */
-  function buildCardMedia(project) {
-    const b = project.badge;
-    const badgeClass = b.type === 'highlight' ? 'badge badge-highlight' : (b.type === 'wip' ? 'badge badge-wip' : 'badge');
-    const topBadges = `
-      <div class="card-badges-top">
-        <span class="${badgeClass}">${escapeHtml(b[currentLang])}</span>
-        ${project.gallery && project.gallery.length > 1
-          ? `<span class="badge">${project.gallery.length} ${currentLang === 'fr' ? 'visuels' : 'visuals'}</span>`
-          : ''}
-      </div>
-    `;
-
-    if (project.cover) {
-      return `
-        <div class="card-media">
-          <img src="${escapeHtml(project.cover)}" alt="${escapeHtml(project.title[currentLang])}" loading="lazy" />
-          ${topBadges}
-        </div>
-      `;
-    }
-
-    if (project.graphicType === 'bars' && Array.isArray(project.graphicData)) {
-      const rows = project.graphicData.map((r) => `
-        <div class="gbar-row">
-          <span>${escapeHtml(r.label)}</span>
-          <div class="gbar-track"><div class="gbar-fill" style="width:${r.pct}%"></div></div>
-          <span class="gbar-val">${escapeHtml(r.val)}</span>
-        </div>
-      `).join('');
-      return `
-        <div class="card-media">
-          <div class="card-graphic">
-            <div style="height:1.4rem;"></div>
-            <div class="graphic-bars">${rows}</div>
+  function renderCards() {
+    const t = D.ui[lang];
+    const list = filter === 'all' ? D.projects : D.projects.filter((p) => p.category === filter);
+    $('projects-grid').innerHTML = list.map((p) => {
+      const media = p.cover
+        ? `<img src="${esc(p.cover)}" alt="" loading="lazy" />`
+        : `<div class="placeholder">${esc(p.tech.slice(0, 3).join(' · '))}</div>`;
+      const badge = p.badge[lang] ? ' · ' + esc(p.badge[lang]) : '';
+      return `<article class="project-card" data-id="${esc(p.id)}" tabindex="0" role="button">
+        <div class="card-media">${media}</div>
+        <div class="card-body">
+          <div class="meta">${esc(p.period[lang])}${badge}</div>
+          <h3 class="card-title">${esc(p.title[lang])}</h3>
+          <p class="card-summary">${esc(p.summary[lang])}</p>
+          <ul class="card-results">${p.metrics[lang].map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+          <div class="card-footer">
+            <div class="tech-tags">${p.tech.slice(0, 4).map((x) => `<span class="tech-tag">${esc(x)}</span>`).join('')}</div>
+            <span class="card-open">${esc(t.openDetails)} →</span>
           </div>
-          ${topBadges}
-        </div>
-      `;
-    }
-
-    return `
-      <div class="card-media">
-        <div class="card-graphic">
-          <div style="height:1.4rem;"></div>
-          <pre class="graphic-code">${escapeHtml(project.graphicCode || '')}</pre>
-        </div>
-        ${topBadges}
-      </div>
-    `;
-  }
-
-  /* ------------------------------------------------------------------------
-     Render Projects Grid
-     ------------------------------------------------------------------------ */
-  function renderProjects() {
-    const t = DATA.ui[currentLang];
-    const filtered = currentFilter === 'all'
-      ? DATA.projects
-      : DATA.projects.filter((p) => p.category === currentFilter);
-
-    projectsGrid.innerHTML = filtered.map((p) => {
-      // Only expand featured layout when viewing its specific mode (or keep flagship OptiX & Sunglass Poker prominent)
-      const isFeatured = Boolean(p.featured) && (currentFilter !== 'all' || p.id === 'optix-pathtracer');
-      const metricsHtml = (p.metrics[currentLang] || [])
-        .map((m) => `<span class="metric-chip">${escapeHtml(m)}</span>`)
-        .join('');
-      const techHtml = (p.tech || []).slice(0, 5)
-        .map((tg) => `<span class="tech-tag">${escapeHtml(tg)}</span>`)
-        .join('');
-
-      return `
-        <article class="project-card${isFeatured ? ' featured' : ''}" data-project-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="${escapeHtml(p.title[currentLang])}">
-          ${buildCardMedia(p)}
-          <div class="card-body">
-            <div class="card-meta">
-              <span>${escapeHtml(p.period[currentLang])}</span>
-            </div>
-            <h3 class="card-title">${escapeHtml(p.title[currentLang])}</h3>
-            <p class="card-summary">${escapeHtml(p.summary[currentLang])}</p>
-            <div class="card-metrics">${metricsHtml}</div>
-            <div class="card-footer">
-              <div class="tech-tags">${techHtml}</div>
-              <span class="card-open-hint">${escapeHtml(t.openDetails)}</span>
-            </div>
-          </div>
-        </article>
-      `;
+        </div></article>`;
     }).join('');
-
-    projectsGrid.querySelectorAll('.project-card').forEach((card) => {
-      const pid = card.getAttribute('data-project-id');
-      card.addEventListener('click', () => openModal(pid));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openModal(pid);
-        }
-      });
+    document.querySelectorAll('.project-card').forEach((c) => {
+      c.addEventListener('click', () => openModal(c.dataset.id));
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(c.dataset.id); } });
     });
   }
 
-  /* ------------------------------------------------------------------------
-     Render Static Sections (Stats, Timeline, Skills, CV, Roadmap TODO)
-     ------------------------------------------------------------------------ */
-  function updateCvViewer() {
-    const t = DATA.ui[currentLang];
-    const pdfPath = activeCvLang === 'en'
-      ? 'assets/cv/CV_Victor_Gierlowski_EN.pdf'
-      : 'assets/cv/CV_Victor_Gierlowski_FR.pdf';
-    const texPath = activeCvLang === 'en'
-      ? 'cv_latex/cv_en.tex'
-      : 'cv_latex/cv_fr.tex';
-
-    if (cvIframe && !cvIframe.getAttribute('src').startsWith(pdfPath)) {
-      cvIframe.setAttribute('src', `${pdfPath}#view=FitH`);
-    }
-    if (cvDownloadBtn) {
-      cvDownloadBtn.setAttribute('href', pdfPath);
-      cvDownloadBtn.textContent = t.cvDownload;
-    }
-    if (cvTexLink) {
-      cvTexLink.setAttribute('href', texPath);
-      cvTexLink.textContent = t.cvSource;
-    }
-    document.querySelectorAll('[data-cv]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-cv') === activeCvLang);
-    });
+  function updateCv() {
+    const pdf = `assets/cv/CV_Victor_Gierlowski_${cvLang.toUpperCase()}.pdf`;
+    const tex = `cv_latex/cv_${cvLang}.tex`;
+    const f = $('cv-iframe');
+    if (f && !f.getAttribute('src').startsWith(pdf)) f.setAttribute('src', pdf + '#view=FitH');
+    $('cv-download-active').setAttribute('href', pdf);
+    $('cv-tex-link').setAttribute('href', tex);
+    document.querySelectorAll('[data-cv]').forEach((b) => b.classList.toggle('active', b.dataset.cv === cvLang));
   }
 
-  function renderAllTranslations() {
-    document.documentElement.lang = currentLang;
-    const t = DATA.ui[currentLang];
-
-    setText('nav-role', t.navRole);
+  function renderAll() {
+    const t = D.ui[lang];
+    document.documentElement.lang = lang;
     setText('nav-projects', t.navProjects);
     setText('nav-cv', t.navCv);
-    setText('nav-roadmap', t.navRoadmap);
-    setText('header-cv-btn', t.headerCvBtn);
-    const headerCv = document.getElementById('header-cv-btn');
-    if (headerCv) headerCv.setAttribute('href', t.cvPdfHref);
-
     setText('hero-status', t.heroStatus);
-    setHtml('hero-title', t.heroTitle);
     setText('hero-lead', t.heroLead);
-    setText('cta-explore', t.ctaExplore);
-    setText('cta-cv-fr', t.ctaCvFr);
-    setText('cta-cv-en', t.ctaCvEn);
-
-    setText('tab-master', t.modes.master.tab);
-    setText('tab-licence', t.modes.licence.tab);
-    setText('tab-perso', t.modes.perso.tab);
-    setText('tab-all', t.modes.all.tab);
-
-    setText('cv-eyebrow', t.cvEyebrow);
+    setText('cta-cv-fr', lang === 'fr' ? 'CV (français, PDF)' : 'CV (French, PDF)');
+    setText('cta-cv-en', lang === 'fr' ? 'CV (anglais, PDF)' : 'CV (English, PDF)');
+    $('hero-facts').innerHTML = t.facts.map((f) => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('');
+    ['licence', 'master', 'perso', 'all'].forEach((k) => setText('tab-' + k, t.modes[k].tab));
     setText('cv-title', t.cvTitle);
-    setText('cv-subtitle', t.cvSubtitle);
-    setText('cv-tab-fr', t.cvTabFr);
-    setText('cv-tab-en', t.cvTabEn);
-
-    setText('todo-eyebrow', t.todoEyebrow);
-    setText('todo-title', t.todoTitle);
-    setText('todo-subtitle', t.todoSubtitle);
+    setText('cv-tab-fr', lang === 'fr' ? 'Français' : 'French');
+    setText('cv-tab-en', lang === 'fr' ? 'Anglais' : 'English');
     setText('footer-note', t.footerNote);
 
-    // Hero stats
-    if (heroStats) {
-      heroStats.innerHTML = t.stats.map((s) => `
-        <div class="stat-item">
-          <span class="stat-value">${escapeHtml(s.value)}</span>
-          <span class="stat-label">${escapeHtml(s.label)}</span>
-        </div>
-      `).join('');
-    }
+    $('timeline-list').innerHTML = D.timeline[lang].map((i) => `
+      <div class="timeline-card">
+        <div class="timeline-top"><span class="timeline-role">${esc(i.role)}</span><span class="timeline-date">${esc(i.date)}</span></div>
+        <div class="timeline-org">${esc(i.org)}</div><p class="timeline-desc">${esc(i.desc)}</p></div>`).join('');
+    $('skills-matrix').innerHTML = D.skills[lang].map((g) => `
+      <div class="skill-group"><h4>${esc(g.title)}</h4>
+      <div class="tech-tags">${g.items.map((x) => `<span class="tech-tag">${esc(x)}</span>`).join('')}</div></div>`).join('');
 
-    // Timeline
-    if (timelineList) {
-      timelineList.innerHTML = DATA.timeline[currentLang].map((item) => `
-        <div class="timeline-card">
-          <div class="timeline-top">
-            <span class="timeline-role">${escapeHtml(item.role)}</span>
-            <span class="timeline-date">${escapeHtml(item.date)}</span>
-          </div>
-          <div class="timeline-org">${escapeHtml(item.org)}</div>
-          <p class="timeline-desc">${escapeHtml(item.desc)}</p>
-        </div>
-      `).join('');
-    }
-
-    // Skills
-    if (skillsMatrix) {
-      skillsMatrix.innerHTML = DATA.skills[currentLang].map((grp) => `
-        <div class="skill-group">
-          <h4>${escapeHtml(grp.title)}</h4>
-          <div class="tech-tags">
-            ${grp.items.map((it) => `<span class="tech-tag">${escapeHtml(it)}</span>`).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // Roadmap TODOs
-    if (todoGrid) {
-      todoGrid.innerHTML = DATA.todos[currentLang].map((col) => `
-        <div class="todo-col">
-          <h3>${escapeHtml(col.title)}</h3>
-          <ul class="todo-items">
-            ${col.items.map((li) => `
-              <li>
-                <span class="todo-check">[ ]</span>
-                <span>${escapeHtml(li)}</span>
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-      `).join('');
-    }
-
-    // Language buttons state
-    document.querySelectorAll('[data-lang]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
-    });
-
-    applyModeTheme();
-    renderProjects();
-    updateCvViewer();
-
-    if (openProjectId) {
-      renderModalContent(openProjectId);
-    }
+    document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+    applyMode();
+    renderCards();
+    updateCv();
+    if (openId) renderModal(openId);
   }
 
-  /* ------------------------------------------------------------------------
-     Project Detail Modal & Gallery
-     ------------------------------------------------------------------------ */
-  function renderModalContent(projectId) {
-    const p = DATA.projects.find((item) => item.id === projectId);
+  function renderModal(id) {
+    const p = D.projects.find((x) => x.id === id);
     if (!p) return;
-    const t = DATA.ui[currentLang];
+    const t = D.ui[lang];
+    $('modal-eyebrow').textContent = p.period[lang] + (p.badge[lang] ? ' · ' + p.badge[lang] : '');
 
-    modalEyebrow.innerHTML = `<span>${escapeHtml(p.period[currentLang])}</span> · <span>${escapeHtml(p.badge[currentLang])}</span>`;
-
-    let galleryHtml = '';
-    if (p.gallery && p.gallery.length > 0) {
-      const safeIdx = Math.min(activeSlideIdx, p.gallery.length - 1);
-      const activeSlide = p.gallery[safeIdx];
-      const thumbsHtml = p.gallery.length > 1
-        ? `<div class="gallery-thumbs">
-            ${p.gallery.map((g, i) => `
-              <button type="button" class="gallery-thumb${i === safeIdx ? ' active' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}">
-                <img src="${escapeHtml(g.src)}" alt="" loading="lazy" />
-              </button>
-            `).join('')}
-          </div>`
-        : '';
-
-      galleryHtml = `
-        <div class="modal-gallery">
-          <div class="gallery-stage">
-            <img src="${escapeHtml(activeSlide.src)}" alt="${escapeHtml(activeSlide.caption[currentLang])}" class="${activeSlide.isSvgDiagram ? 'svg-diagram' : ''}" />
-          </div>
-          <div class="gallery-caption">${escapeHtml(activeSlide.caption[currentLang])}</div>
-          ${thumbsHtml}
-        </div>
-      `;
-    } else if (p.graphicType === 'bars' && Array.isArray(p.graphicData)) {
-      const rows = p.graphicData.map((r) => `
-        <div class="gbar-row">
-          <span>${escapeHtml(r.label)}</span>
-          <div class="gbar-track"><div class="gbar-fill" style="width:${r.pct}%"></div></div>
-          <span class="gbar-val">${escapeHtml(r.val)}</span>
-        </div>
-      `).join('');
-      galleryHtml = `<div class="card-graphic" style="border-radius:12px; border:1px solid var(--border-subtle); min-height:auto;"><div class="graphic-bars">${rows}</div></div>`;
+    let figures = '';
+    if (p.gallery && p.gallery.length) {
+      const i = Math.min(slide, p.gallery.length - 1);
+      const g = p.gallery[i];
+      const thumbs = p.gallery.length > 1
+        ? `<div class="gallery-thumbs">${p.gallery.map((x, k) => `<button type="button" class="gallery-thumb${k === i ? ' active' : ''}" data-slide="${k}"><img src="${esc(x.src)}" alt="" /></button>`).join('')}</div>` : '';
+      figures = `<section><h3>${esc(t.secFigures)}</h3><figure class="figure">
+        <img src="${esc(g.src)}" alt="${esc(g.caption[lang])}" class="${g.isSvgDiagram ? 'svg-diagram' : ''}" />
+        <figcaption>Figure ${i + 1}. ${esc(g.caption[lang])}</figcaption></figure>${thumbs}</section>`;
     }
 
-    const metricsHtml = (p.metrics[currentLang] || [])
-      .map((m) => `<span class="metric-chip">${escapeHtml(m)}</span>`)
-      .join('');
+    const stats = p.stats
+      ? `<section><h3>${esc(t.secStats)}</h3><table class="stats-table">${p.stats[lang].map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+         <p style="font-size:.8rem;margin-top:.5rem;">${lang === 'fr' ? 'Source : API Steam, relevé du 4 décembre 2026.' : 'Source: Steam API, retrieved on 4 December 2026.'}</p></section>` : '';
 
-    const techHtml = (p.tech || [])
-      .map((tg) => `<span class="tech-tag">${escapeHtml(tg)}</span>`)
-      .join('');
+    const pk = (p.submodules && p.submodules[lang]) || [];
+    const pkgs = pk.length
+      ? `<section><h3>${esc(t.submodulesTitle)}</h3>${pk.map((s) => `<div class="pkg"><span class="tag">${esc(s.tag)}</span><div><strong>${esc(s.title)}</strong><span class="d">${esc(s.desc)}</span></div></div>`).join('')}</section>` : '';
 
-    const submodules = (p.submodules && p.submodules[currentLang]) || [];
-    const submodulesHtml = submodules.length > 0
-      ? `
-        <div>
-          <div class="section-eyebrow" style="margin-bottom:0.65rem;">${escapeHtml(t.submodulesTitle)}</div>
-          <div class="submodules-grid">
-            ${submodules.map((sm) => `
-              <div class="submodule-card">
-                <h4><span>[${escapeHtml(sm.tag)}]</span> ${escapeHtml(sm.title)}</h4>
-                <p>${escapeHtml(sm.desc)}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `
-      : '';
+    const links = (p.links && p.links.length)
+      ? `<div class="modal-links">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label[lang])} ↗</a>`).join('')}</div>` : '';
 
-    const calloutText = p.callout || p.graphicCode;
-    const calloutHtml = calloutText
-      ? `
-        <div>
-          <div class="section-eyebrow" style="margin-bottom:0.5rem;">${escapeHtml(t.techHighlightTitle)}</div>
-          <pre class="modal-callout">${escapeHtml(calloutText)}</pre>
-        </div>
-      `
-      : '';
-
-    const linksHtml = (p.links && p.links.length > 0)
-      ? `<div class="modal-links">
-          ${p.links.map((lnk) => `
-            <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener" class="btn ${lnk.primary ? 'btn-primary' : 'btn-outline'}">
-              ${escapeHtml(lnk.label[currentLang])} ↗
-            </a>
-          `).join('')}
-        </div>`
-      : '';
-
-    modalBody.innerHTML = `
-      <div>
-        <h2 class="section-title" style="margin-bottom:0.65rem;">${escapeHtml(p.title[currentLang])}</h2>
-        <p class="card-summary" style="font-size:0.97rem;">${escapeHtml(p.summary[currentLang])}</p>
-        <div class="card-metrics" style="margin-top:0.95rem;">${metricsHtml}</div>
-        <div class="tech-tags" style="margin-top:0.65rem;">${techHtml}</div>
-      </div>
-      ${galleryHtml}
-      ${submodulesHtml}
-      ${calloutHtml}
-      ${linksHtml}
-    `;
-
-    modalBody.querySelectorAll('[data-slide]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeSlideIdx = parseInt(btn.getAttribute('data-slide'), 10) || 0;
-        renderModalContent(projectId);
-      });
-    });
+    $('modal-body').innerHTML = `
+      <div><h2>${esc(p.title[lang])}</h2>
+        <div class="tech-tags" style="margin-top:.5rem;">${p.tech.map((x) => `<span class="tech-tag">${esc(x)}</span>`).join('')}</div></div>
+      <section><h3>${esc(t.secContext)}</h3><p>${esc(p.summary[lang])}</p></section>
+      <section><h3>${esc(t.secResults)}</h3><ul class="result-list">${p.metrics[lang].map((m) => `<li>${esc(m)}</li>`).join('')}</ul></section>
+      ${stats}${figures}${pkgs}${links}`;
+    $('modal-body').querySelectorAll('[data-slide]').forEach((b) => b.addEventListener('click', () => { slide = +b.dataset.slide; renderModal(id); }));
   }
 
-  function openModal(projectId) {
-    openProjectId = projectId;
-    activeSlideIdx = 0;
-    renderModalContent(projectId);
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    body.style.overflow = 'hidden';
+  function openModal(id) {
+    openId = id; slide = 0; renderModal(id);
+    $('project-modal').classList.add('open');
+    $('project-modal').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
   }
-
   function closeModal() {
-    openProjectId = null;
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    body.style.overflow = '';
+    openId = null;
+    $('project-modal').classList.remove('open');
+    $('project-modal').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
   }
 
-  /* ------------------------------------------------------------------------
-     Event Listeners
-     ------------------------------------------------------------------------ */
-  document.querySelectorAll('[data-lang]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.getAttribute('data-lang');
-      if (next && next !== currentLang) {
-        currentLang = next;
-        activeCvLang = next;
-        localStorage.setItem('vg_lang', currentLang);
-        renderAllTranslations();
-      }
-    });
-  });
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.lang !== lang) { lang = b.dataset.lang; cvLang = lang; localStorage.setItem('vg_lang', lang); renderAll(); }
+  }));
+  document.querySelectorAll('.mode-tab').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.filter !== filter) { filter = b.dataset.filter; applyMode(); renderCards(); }
+  }));
+  document.querySelectorAll('[data-cv]').forEach((b) => b.addEventListener('click', () => { cvLang = b.dataset.cv; updateCv(); }));
+  $('modal-close-btn').addEventListener('click', closeModal);
+  $('project-modal').addEventListener('click', (e) => { if (e.target.id === 'project-modal') closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId) closeModal(); });
 
-  document.querySelectorAll('.mode-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const f = btn.getAttribute('data-filter');
-      if (f && f !== currentFilter) {
-        currentFilter = f;
-        applyModeTheme();
-        renderProjects();
-      }
-    });
-  });
-
-  document.querySelectorAll('[data-cv]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cvLang = btn.getAttribute('data-cv');
-      if (cvLang) {
-        activeCvLang = cvLang;
-        updateCvViewer();
-      }
-    });
-  });
-
-  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && openProjectId) closeModal();
-  });
-
-  // Boot
-  updateCounts();
-  renderAllTranslations();
+  counts();
+  renderAll();
 })();

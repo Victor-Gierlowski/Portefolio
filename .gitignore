@@ -6,3 +6,7 @@ Thumbs.db
 *.out
 *.fls
 *.fdb_latexmk
+
+# Notes locales (non publiées)
+TODO.md
+_site/
