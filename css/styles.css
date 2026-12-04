@@ -280,6 +280,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .card-footer { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: .45rem; align-items: center; font-family: var(--sans); font-size: .71rem; }
 .tech-tags { display: flex; flex-wrap: wrap; gap: .24rem; min-width: 0; }
+.project-card .tech-tags { flex-wrap: nowrap; overflow: hidden; }
 .tech-tag { color: var(--text-2); background: var(--bg-soft); padding: .1rem .4rem; border-radius: 2px; white-space: nowrap; }
 .card-open { color: var(--card-accent); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
 
@@ -347,18 +348,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Fiche détaillée (modale) */
 .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(24, 24, 26, .48); display: flex; align-items: center; justify-content: center; padding: 1.2rem; opacity: 0; pointer-events: none; transition: opacity .18s; }
 .modal-backdrop.open { opacity: 1; pointer-events: auto; }
-.modal-dialog { background: var(--bg-card); width: 100%; max-width: 880px; max-height: 92vh; overflow-y: auto; border-top: 3px solid var(--accent); box-shadow: 0 18px 48px rgba(0, 0, 0, .18); --fig-accent: var(--accent); }
-.modal-topbar { position: sticky; top: 0; background: var(--bg-card); display: flex; justify-content: space-between; align-items: center; padding: .72rem 1.45rem; border-bottom: 1px solid var(--border); z-index: 2; }
+.modal-dialog { background: var(--bg-card); width: min(900px, 94vw); height: min(85vh, 780px); display: flex; flex-direction: column; overflow: hidden; border-top: 3px solid var(--accent); box-shadow: 0 18px 48px rgba(0, 0, 0, .18); --fig-accent: var(--accent); }
+.modal-topbar { flex-shrink: 0; background: var(--bg-card); display: flex; justify-content: space-between; align-items: center; padding: .68rem 1.45rem; border-bottom: 1px solid var(--border); gap: .8rem; }
+.modal-actions { display: flex; align-items: center; gap: .35rem; flex-shrink: 0; }
+.modal-nav-btn { font-family: var(--sans); font-size: .74rem; font-weight: 500; color: var(--text-2); border: 1px solid var(--border); padding: .24rem .55rem; border-radius: 3px; background: var(--bg-card); white-space: nowrap; }
+.modal-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.modal-nav-btn:disabled { opacity: .4; cursor: default; }
 .modal-close { width: 30px; height: 30px; font-size: 1rem; color: var(--text-2); border-radius: 3px; text-align: center; }
 .modal-close:hover { background: var(--bg-soft); color: var(--text); }
-.modal-content { padding: 1.35rem 1.65rem 1.9rem; display: flex; flex-direction: column; gap: 1.35rem; }
-.modal-content h2 { font-size: 1.54rem; line-height: 1.25; margin-bottom: .2rem; }
+.modal-content { flex: 1; overflow-y: auto; padding: 1.35rem 1.65rem 1.9rem; display: flex; flex-direction: column; gap: 1.35rem; }
+.modal-content h2 { font-size: 1.52rem; line-height: 1.25; margin-bottom: .2rem; }
 .modal-content h3 { font-size: .98rem; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: .22rem; margin-bottom: .6rem; }
 .modal-content p { text-align: justify; hyphens: auto; color: var(--text-2); font-size: .94rem; }
 .modal-content .tech-tag { font-family: var(--sans); font-size: .75rem; padding: .14rem .46rem; }
 
-.figure img { margin: 0 auto; max-height: 410px; width: auto; border: 1px solid var(--border); }
-.figure .latex-fig { display: block; margin: 0 auto; max-width: 640px; max-height: 320px; width: 100%; border: 1px solid var(--border); background: #fff; }
+.figure-stage { height: 290px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--border); padding: .45rem; overflow: hidden; }
+.figure-stage img, .figure-stage .latex-fig { max-height: 100%; max-width: 100%; width: auto; height: auto; border: 0; margin: 0; object-fit: contain; }
+.figure-stage .code-compare { width: 100%; max-height: 100%; overflow-y: auto; border: 0; padding: .35rem; }
 .figure figcaption { font-size: .82rem; color: var(--text-2); text-align: center; margin-top: .45rem; font-style: italic; }
 .gallery-thumbs { display: flex; gap: .45rem; overflow-x: auto; margin-top: .65rem; justify-content: center; }
 .gallery-thumb { width: 72px; height: 46px; border: 2px solid transparent; opacity: .55; flex-shrink: 0; background: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: .68rem; color: var(--text-2); border-color: var(--border); }
@@ -411,8 +417,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .cv-peek-cta { display: none; }
 }
 
-/* En-tête de projets à hauteur fixe quel que soit l'onglet */
-.projects-toolbar { height: 76px; overflow: hidden; display: flex; align-items: center; }
-.toolbar-inner { width: 100%; flex-wrap: nowrap; }
-.mode-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; line-height: 1.35; flex: 1; text-align: right; }
-@media (max-width: 960px) { .projects-toolbar { height: auto; } .toolbar-inner { flex-wrap: wrap; } .mode-desc { text-align: left; } }
+/* En-tête de projets à hauteur strictement fixe et description pleine largeur sans coupure */
+.projects-toolbar { height: 84px; padding: .52rem var(--pad-x); overflow: hidden; display: flex; align-items: center; }
+.toolbar-inner { width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .3rem; }
+.mode-desc { width: 100%; max-width: none; text-align: left; font-size: .82rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1150px) { .projects-toolbar { height: 96px; } .mode-desc { white-space: normal; } }
+@media (max-width: 960px) { .projects-toolbar { height: auto; } .modal-dialog { width: 96vw; height: 90vh; } .figure-stage { height: 220px; } }

@@ -145,11 +145,27 @@
     if (openId) renderModal(openId);
   }
 
+  function visibleList() {
+    return filter === 'all' ? D.projects : D.projects.filter((p) => p.category === filter);
+  }
+
   function renderModal(id) {
     const p = D.projects.find((x) => x.id === id);
     if (!p) return;
     const t = D.ui[lang];
     $('modal-eyebrow').textContent = p.period[lang] + (p.badge && p.badge[lang] ? ' · ' + p.badge[lang] : '');
+    const vList = visibleList();
+    const idx = vList.findIndex((x) => x.id === id);
+    const prevBtn = $('modal-prev-btn');
+    const nextBtn = $('modal-next-btn');
+    if (prevBtn) {
+      prevBtn.textContent = lang === 'fr' ? '‹ Préc.' : '‹ Prev';
+      prevBtn.disabled = vList.length <= 1;
+    }
+    if (nextBtn) {
+      nextBtn.textContent = lang === 'fr' ? 'Suiv. ›' : 'Next ›';
+      nextBtn.disabled = vList.length <= 1;
+    }
 
     let figures = '';
     if (p.gallery && p.gallery.length) {
@@ -168,7 +184,7 @@
             const inner = x.src ? `<img src="${esc(x.src)}" alt="" />` : `<span>Fig.${k + 1}</span>`;
             return `<button type="button" class="gallery-thumb${k === i ? ' active' : ''}" data-slide="${k}">${inner}</button>`;
           }).join('')}</div>` : '';
-      figures = `<section><h3>${esc(t.secFigures)}</h3><figure class="figure">${visual}<figcaption>Figure ${i + 1}. ${esc(g.caption[lang])}</figcaption></figure>${thumbs}</section>`;
+      figures = `<section><h3>${esc(t.secFigures)}</h3><figure class="figure"><div class="figure-stage">${visual}</div><figcaption>Figure ${i + 1}. ${esc(g.caption[lang])}</figcaption></figure>${thumbs}</section>`;
     }
 
     const stats = p.stats
@@ -190,7 +206,19 @@
         <div class="tech-tags" style="margin-top:.45rem;">${p.tech.map((x) => `<span class="tech-tag">${esc(x)}</span>`).join('')}</div></div>
       <section><h3>${esc(t.secContext)}</h3><p>${esc(p.summary[lang])}</p></section>
       ${metricsSec}${stats}${figures}${pkgs}${links}`;
+    $('modal-body').scrollTop = 0;
     $('modal-body').querySelectorAll('[data-slide]').forEach((b) => b.addEventListener('click', () => { slide = +b.dataset.slide; renderModal(id); }));
+  }
+
+  function stepModal(delta) {
+    if (!openId) return;
+    const vList = visibleList();
+    if (vList.length <= 1) return;
+    const idx = vList.findIndex((x) => x.id === openId);
+    const nextIdx = (idx + delta + vList.length) % vList.length;
+    openId = vList[nextIdx].id;
+    slide = 0;
+    renderModal(openId);
   }
 
   function openModal(id) {
@@ -283,9 +311,16 @@
     }
   }));
   document.querySelectorAll('[data-cv]').forEach((b) => b.addEventListener('click', () => { cvLang = b.dataset.cv; updateCv(); }));
+  $('modal-prev-btn').addEventListener('click', () => stepModal(-1));
+  $('modal-next-btn').addEventListener('click', () => stepModal(1));
   $('modal-close-btn').addEventListener('click', closeModal);
   $('project-modal').addEventListener('click', (e) => { if (e.target.id === 'project-modal') closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (!openId) return;
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === 'ArrowLeft') stepModal(-1);
+    else if (e.key === 'ArrowRight') stepModal(1);
+  });
 
   counts();
   renderAll();
