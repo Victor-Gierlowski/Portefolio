@@ -1157,21 +1157,23 @@ window.PORTFOLIO_DATA = {
         "en": "Sunglass Poker: Real-Time Multiplayer Poker"
       },
       "shortSummary": {
-        "fr": "Application web de Texas Hold'em à serveur Node.js autoritaire : synchronisation React/Redux par Socket.IO sans aucune fuite des cartes cachées.",
-        "en": "Authoritative Node.js Texas Hold'em web application synchronizing React/Redux via Socket.IO with zero hole-card leaks."
+        "fr": "Application Texas Hold'em temps réel (~303 commits, 218 h) : architecture réseau Socket.IO complète, moteur multi-tables, structuration Gitflow et accompagnement de l'équipe.",
+        "en": "Real-time Texas Hold'em app (~303 commits, 218 h): full Socket.IO networking layer, multi-table server engine, Gitflow organization and technical mentoring."
       },
       "summary": {
-        "fr": "Projet de fin de Licence réalisé au sein de Sun Games Studio (~290 commits personnels). Le serveur détient l'unique vérité de la partie de Texas Hold'em afin d'empêcher toute triche côté client lors des échanges WebSocket.",
-        "en": "Senior undergraduate team capstone within Sun Games Studio (~290 personal commits). Centralizes the entire Texas Hold'em state machine on an authoritative backend to prevent client-side inspection over WebSockets."
+        "fr": "Projet intégrateur de fin de Licence au sein de Sun Games Studio (~303 commits personnels, 218 h consignées). Responsable de l'intégralité de la couche réseau client/serveur (Socket.IO, Express, middleware Redux) et co-architecte du moteur serveur Node.js, j'ai également structuré le dépôt (Gitflow, fusions, résolution de conflits) et accompagné l'équipe sur les choix techniques, le débogage et les reprises d'implémentation.",
+        "en": "Senior undergraduate team capstone within Sun Games Studio (~303 personal commits, 218 logged hours). Built the entire client/server real-time networking layer (Socket.IO, Express, Redux middleware) and co-engineered the authoritative Node.js multi-table backend, while organizing Gitflow workflows, handling complex merges and mentoring teammates on technical architecture and debugging."
       },
       "metrics": {
         "fr": [
-          "Aucune main cachée adverse ne transite sur le réseau grâce au filtrage par joueur avant émission Socket.IO.",
-          "Maintien de la continuité de partie : détection de perte de connexion en 3 s, gestion AFK, reprise de siège et déploiement derrière proxy inverse sur les VM Unistra."
+          "Environ 303 commits personnels (218 h) couvrant tout le réseau, le moteur serveur, le déploiement VM Unistra et la documentation JSDoc complète.",
+          "Correction de défauts critiques : isolation mémoire entre parties simultanées (clonage de initialState), reprise transparente sur F5 et gestion des multi-tapis.",
+          "Diagnostic du blocage WebSocket derrière le reverse proxy universitaire, tests de charge en long-polling et cache serveur des avatars soulageant MongoDB."
         ],
         "en": [
-          "Zero hole-card network leaks thanks to per-recipient state sanitization prior to Socket.IO broadcast.",
-          "Resilient live sessions: 3-second dead-socket purge, AFK seat handling and reverse-proxied deployment on university VMs."
+          "About 303 personal commits (218 h) spanning the full networking stack, authoritative server engine, university VM deployment and complete JSDoc.",
+          "Resolved critical architectural defects: memory isolation across concurrent tables (initialState reference leaks), F5 session recovery and side-pot distribution.",
+          "Diagnosed reverse-proxy WebSocket blocking on university VMs, benchmarked long-polling fallback and added server-side avatar caching to offload MongoDB."
         ]
       },
       "tech": [
@@ -1241,26 +1243,46 @@ window.PORTFOLIO_DATA = {
       "submodules": {
         "fr": [
           {
-            "tag": "Automate",
-            "title": "Phases Hold'em, side-pots & hydratation",
-            "desc": "Orchestration blinds/flop/turn/river, arbitrage des égalités/tapis multiples et envoi d'états Redux ciblés par socket."
+            "tag": "Réseau",
+            "title": "Couche complète Socket.IO, Redux & sécurité",
+            "desc": "Liaison client/serveur (socket.io.js, socketMiddleware.js), sessions persistantes par tokens (express-session), résolution CORS, reconnexion F5, purge des sockets fantômes (3 s) et hydratation ciblée (hydrateSpecifics.js) ne divulguant jamais les cartes adverses."
           },
           {
-            "tag": "Plateforme",
-            "title": "Cache avatars, MongoDB & JSDoc",
-            "desc": "Comptes joueurs, chat, cache mémoire d'avatars, scripts multi-environnements et documentation JSDoc générée."
+            "tag": "Moteur",
+            "title": "Automate Hold'em multi-tables & MongoDB",
+            "desc": "Refonte de Game.js, gameController.js et gameReducer.js (blinds, rotateFocus, tapis multiples/side-pots, auto-restart, détection AFK et transfert du maître), rôles/accès MongoDB (bdd.js), routes API et logger désactivable."
+          },
+          {
+            "tag": "Git & Équipe",
+            "title": "Structuration Gitflow & accompagnement technique",
+            "desc": "Mise en place de Gitflow et de l'arborescence, gestion des fusions/conflits multi-branches (front/back/BDD), revues de code et appui continu aux coéquipiers pour corriger les choix d'implémentation et débloquer l'avancement."
+          },
+          {
+            "tag": "Infra & Doc",
+            "title": "Déploiement VM Unistra, proxy & JSDoc",
+            "desc": "Options d'exécution multi-environnements (local, BDD distante, VM Unistra derrière proxy inverse), configuration SSH/reverse-proxy, schémas d'architecture du rapport et génération JSDoc intégrale."
           }
         ],
         "en": [
           {
-            "tag": "Engine",
-            "title": "Hold'em phases, side-pots & hydration",
-            "desc": "Handles blinds, betting rounds, side-pot splits and per-socket Redux state sanitization."
+            "tag": "Networking",
+            "title": "End-to-end Socket.IO, Redux & privacy guards",
+            "desc": "Owned the full client/server transport (socket.io.js, socketMiddleware.js), token-bound express-session auth, CORS setup, F5 recovery, 3 s dead-socket cleanup and per-player hydration (hydrateSpecifics.js) preventing hole-card leaks."
           },
           {
-            "tag": "Platform",
-            "title": "Avatar cache, MongoDB & JSDoc",
-            "desc": "User accounts, lobby chat, server-side avatar caching, environment scripts and JSDoc specs."
+            "tag": "Engine",
+            "title": "Multi-table Hold'em backend & MongoDB",
+            "desc": "Reworked Game.js, gameController.js and gameReducer.js (blinds, rotateFocus, side-pot splits, AFK handling, host handoff and auto-restart), MongoDB role setup (bdd.js), API routes and toggleable logger."
+          },
+          {
+            "tag": "Git & Team",
+            "title": "Gitflow structure & technical mentoring",
+            "desc": "Established Gitflow conventions and folder layout, resolved cross-team merge conflicts across frontend/backend/DB branches and assisted teammates with architecture decisions, code reviews and debugging."
+          },
+          {
+            "tag": "Infra & Docs",
+            "title": "University VMs, reverse proxy & JSDoc",
+            "desc": "Built environment switches (local, remote DB, proxied university VMs), configured SSH and reverse-proxy routing, authored architecture diagrams and generated full JSDoc documentation."
           }
         ]
       },
