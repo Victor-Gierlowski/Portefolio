@@ -200,7 +200,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .deck-track { transition: transform .46s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
 .deck-viewport.in-cv .deck-track { transform: translateY(calc(-100vh + var(--peek-h))); }
 
-.panel-inner { max-width: 1400px; width: 100%; margin: 0 auto; }
+.panel-inner { max-width: 1440px; width: 100%; margin: 0 auto; }
 
 .projects-panel {
   height: calc(100vh - var(--peek-h));
@@ -232,11 +232,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 1.45rem var(--pad-x) 2rem;
 }
 
-/* Grille de cartes verticales (format portrait) */
+/* Grille de cartes plus grandes (3 colonnes sur desktop) */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
 }
 
 .project-card {
@@ -258,7 +258,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .project-card:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 2px; }
 
 .card-media {
-  height: 186px;
+  height: 216px;
   background: #ffffff;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
@@ -268,20 +268,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   --fig-accent: var(--card-accent);
 }
 .card-media img { width: 100%; height: 100%; object-fit: cover; }
-.card-media .latex-fig { width: 100%; height: 100%; padding: .28rem .35rem; }
+.card-media .latex-fig { width: 100%; height: 100%; padding: .3rem .38rem; }
 
-.card-body { padding: 1rem 1.1rem 1.06rem; display: flex; flex-direction: column; gap: .52rem; flex: 1; min-width: 0; }
-.meta-row { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; min-width: 0; }
-.meta { font-family: var(--sans); font-size: .68rem; color: var(--card-accent); text-transform: uppercase; letter-spacing: .035em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-badge { font-family: var(--sans); font-size: .64rem; color: var(--card-accent); background: var(--card-accent-soft); padding: .08rem .38rem; border-radius: 2px; white-space: nowrap; flex-shrink: 0; font-weight: 500; }
+.card-body { padding: 1.15rem 1.25rem 1.2rem; display: flex; flex-direction: column; gap: .58rem; flex: 1; min-width: 0; }
+.meta-row { display: flex; justify-content: space-between; align-items: baseline; gap: .45rem; min-width: 0; }
+.meta { font-family: var(--sans); font-size: .72rem; color: var(--card-accent); text-transform: uppercase; letter-spacing: .035em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-badge { font-family: var(--sans); font-size: .67rem; color: var(--card-accent); background: var(--card-accent-soft); padding: .1rem .42rem; border-radius: 2px; white-space: nowrap; flex-shrink: 0; font-weight: 500; }
 
-.card-title { font-size: 1.04rem; line-height: 1.3; font-weight: 600; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.55em; }
-.card-summary { font-size: .85rem; line-height: 1.5; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; min-height: 5.7em; }
+.card-title { font-size: 1.12rem; line-height: 1.3; font-weight: 600; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.card-summary { font-size: .9rem; line-height: 1.52; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; min-height: 6.08em; }
 
-.card-footer { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: .45rem; align-items: center; font-family: var(--sans); font-size: .71rem; }
-.tech-tags { display: flex; flex-wrap: wrap; gap: .24rem; min-width: 0; }
+.card-footer { margin-top: auto; padding-top: .72rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: .5rem; align-items: center; font-family: var(--sans); font-size: .75rem; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: .26rem; min-width: 0; }
 .project-card .tech-tags { flex-wrap: nowrap; overflow: hidden; }
-.tech-tag { color: var(--text-2); background: var(--bg-soft); padding: .1rem .4rem; border-radius: 2px; white-space: nowrap; }
+.tech-tag { color: var(--text-2); background: var(--bg-soft); padding: .13rem .46rem; border-radius: 2px; white-space: nowrap; }
 .card-open { color: var(--card-accent); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
 
 /* Panneau CV & Parcours : bandeau bien visible de 76px en bas de l'écran Projets */
@@ -362,9 +362,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .modal-content p { text-align: justify; hyphens: auto; color: var(--text-2); font-size: .94rem; }
 .modal-content .tech-tag { font-family: var(--sans); font-size: .75rem; padding: .14rem .46rem; }
 
-.figure-stage { height: 290px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--border); padding: .45rem; overflow: hidden; }
+.figure-stage { position: relative; height: 310px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--border); padding: .45rem; overflow: hidden; }
 .figure-stage img, .figure-stage .latex-fig { max-height: 100%; max-width: 100%; width: auto; height: auto; border: 0; margin: 0; object-fit: contain; }
 .figure-stage .code-compare { width: 100%; max-height: 100%; overflow-y: auto; border: 0; padding: .35rem; }
+.fig-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: rgba(255, 255, 255, .92); color: var(--text); display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 1.15rem; line-height: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); transition: background-color .15s, border-color .15s, color .15s; }
+.fig-nav-btn.prev { left: .65rem; }
+.fig-nav-btn.next { right: .65rem; }
+.fig-nav-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 .figure figcaption { font-size: .82rem; color: var(--text-2); text-align: center; margin-top: .45rem; font-style: italic; }
 .gallery-thumbs { display: flex; gap: .45rem; overflow-x: auto; margin-top: .65rem; justify-content: center; }
 .gallery-thumb { width: 72px; height: 46px; border: 2px solid transparent; opacity: .55; flex-shrink: 0; background: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: .68rem; color: var(--text-2); border-color: var(--border); }
@@ -386,13 +390,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .stats-table td:last-child { text-align: right; font-weight: 600; }
 .modal-links { display: flex; flex-wrap: wrap; gap: 1.2rem; font-family: var(--sans); font-size: .86rem; font-weight: 500; }
 
-@media (max-width: 1519px) {
-  .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 1200px) {
   .app-shell { grid-template-columns: 296px minmax(0, 1fr); }
 }
-@media (max-width: 1099px) {
+@media (max-width: 1140px) {
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {

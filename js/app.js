@@ -142,50 +142,77 @@
     updateSectionUI();
     renderCards();
     updateCv();
-    if (openId) renderModal(openId);
+    if (openId) renderModal(openId, false);
   }
 
   function visibleList() {
     return filter === 'all' ? D.projects : D.projects.filter((p) => p.category === filter);
   }
 
-  function renderModal(id) {
+  function buildFigureInner(p) {
+    const t = D.ui[lang];
+    const i = Math.min(slide, p.gallery.length - 1);
+    const g = p.gallery[i];
+    let visual = '';
+    if (g.codeCompare && F) {
+      visual = F.renderCodeComparison(lang);
+    } else if (g.fig && F) {
+      visual = F.render(g.fig, lang, false);
+    } else if (g.src) {
+      visual = `<img src="${esc(g.src)}" alt="${esc(g.caption[lang])}" class="${g.isSvgDiagram ? 'svg-diagram' : ''}" />`;
+    }
+    const navBtns = p.gallery.length > 1
+      ? `<button type="button" class="fig-nav-btn prev" data-fig-step="-1" aria-label="${lang === 'fr' ? 'Figure précédente' : 'Previous figure'}">‹</button>
+         <button type="button" class="fig-nav-btn next" data-fig-step="1" aria-label="${lang === 'fr' ? 'Figure suivante' : 'Next figure'}">›</button>`
+      : '';
+    const thumbs = p.gallery.length > 1
+      ? `<div class="gallery-thumbs">${p.gallery.map((x, k) => {
+          const inner = x.src ? `<img src="${esc(x.src)}" alt="" />` : `<span>Fig.${k + 1}</span>`;
+          return `<button type="button" class="gallery-thumb${k === i ? ' active' : ''}" data-slide="${k}">${inner}</button>`;
+        }).join('')}</div>` : '';
+    return `<h3>${esc(t.secFigures)}</h3><figure class="figure"><div class="figure-stage">${navBtns}${visual}</div><figcaption>Figure ${i + 1} / ${p.gallery.length}. ${esc(g.caption[lang])}</figcaption></figure>${thumbs}`;
+  }
+
+  function bindFigureControls(id) {
+    const sec = $('modal-figures-sec');
+    if (!sec) return;
+    const p = D.projects.find((x) => x.id === id);
+    if (!p || !p.gallery || !p.gallery.length) return;
+    const refresh = () => {
+      sec.innerHTML = buildFigureInner(p);
+      bindFigureControls(id);
+    };
+    sec.querySelectorAll('[data-slide]').forEach((b) => b.addEventListener('click', () => {
+      slide = +b.dataset.slide;
+      refresh();
+    }));
+    sec.querySelectorAll('[data-fig-step]').forEach((b) => b.addEventListener('click', () => {
+      const len = p.gallery.length;
+      slide = (slide + (+b.dataset.figStep) + len) % len;
+      refresh();
+    }));
+  }
+
+  function renderModal(id, resetScroll) {
     const p = D.projects.find((x) => x.id === id);
     if (!p) return;
     const t = D.ui[lang];
     $('modal-eyebrow').textContent = p.period[lang] + (p.badge && p.badge[lang] ? ' · ' + p.badge[lang] : '');
     const vList = visibleList();
-    const idx = vList.findIndex((x) => x.id === id);
     const prevBtn = $('modal-prev-btn');
     const nextBtn = $('modal-next-btn');
     if (prevBtn) {
-      prevBtn.textContent = lang === 'fr' ? '‹ Préc.' : '‹ Prev';
+      prevBtn.textContent = lang === 'fr' ? '← Fiche préc.' : '← Prev entry';
       prevBtn.disabled = vList.length <= 1;
     }
     if (nextBtn) {
-      nextBtn.textContent = lang === 'fr' ? 'Suiv. ›' : 'Next ›';
+      nextBtn.textContent = lang === 'fr' ? 'Fiche suiv. →' : 'Next entry →';
       nextBtn.disabled = vList.length <= 1;
     }
 
-    let figures = '';
-    if (p.gallery && p.gallery.length) {
-      const i = Math.min(slide, p.gallery.length - 1);
-      const g = p.gallery[i];
-      let visual = '';
-      if (g.codeCompare && F) {
-        visual = F.renderCodeComparison(lang);
-      } else if (g.fig && F) {
-        visual = F.render(g.fig, lang, false);
-      } else if (g.src) {
-        visual = `<img src="${esc(g.src)}" alt="${esc(g.caption[lang])}" class="${g.isSvgDiagram ? 'svg-diagram' : ''}" />`;
-      }
-      const thumbs = p.gallery.length > 1
-        ? `<div class="gallery-thumbs">${p.gallery.map((x, k) => {
-            const inner = x.src ? `<img src="${esc(x.src)}" alt="" />` : `<span>Fig.${k + 1}</span>`;
-            return `<button type="button" class="gallery-thumb${k === i ? ' active' : ''}" data-slide="${k}">${inner}</button>`;
-          }).join('')}</div>` : '';
-      figures = `<section><h3>${esc(t.secFigures)}</h3><figure class="figure"><div class="figure-stage">${visual}</div><figcaption>Figure ${i + 1}. ${esc(g.caption[lang])}</figcaption></figure>${thumbs}</section>`;
-    }
+    const figures = (p.gallery && p.gallery.length)
+      ? `<section id="modal-figures-sec">${buildFigureInner(p)}</section>`
+      : '';
 
     const stats = p.stats
       ? `<section><h3>${esc(t.secStats)}</h3><table class="stats-table">${p.stats[lang].map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
@@ -206,8 +233,8 @@
         <div class="tech-tags" style="margin-top:.45rem;">${p.tech.map((x) => `<span class="tech-tag">${esc(x)}</span>`).join('')}</div></div>
       <section><h3>${esc(t.secContext)}</h3><p>${esc(p.summary[lang])}</p></section>
       ${metricsSec}${stats}${figures}${pkgs}${links}`;
-    $('modal-body').scrollTop = 0;
-    $('modal-body').querySelectorAll('[data-slide]').forEach((b) => b.addEventListener('click', () => { slide = +b.dataset.slide; renderModal(id); }));
+    if (resetScroll) $('modal-body').scrollTop = 0;
+    bindFigureControls(id);
   }
 
   function stepModal(delta) {
@@ -218,11 +245,11 @@
     const nextIdx = (idx + delta + vList.length) % vList.length;
     openId = vList[nextIdx].id;
     slide = 0;
-    renderModal(openId);
+    renderModal(openId, true);
   }
 
   function openModal(id) {
-    openId = id; slide = 0; renderModal(id);
+    openId = id; slide = 0; renderModal(id, true);
     $('project-modal').classList.add('open');
     $('project-modal').setAttribute('aria-hidden', 'false');
   }
